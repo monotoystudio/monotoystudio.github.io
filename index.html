@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chris Misenas | Designer and Product Owner</title>
+<meta name="description" content="Designer and product owner with 10+ years of experience working on player-focused systems, economies, live ops and user experiences.">
+<link rel="canonical" href="https://www.chrismisenas.com/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#17131d">
+<meta property="og:type" content="website"><meta property="og:url" content="https://www.chrismisenas.com/">
+<meta property="og:title" content="Chris Misenas | Designer and Product Owner"><meta property="og:description" content="Designer and product owner with 10+ years of experience working on player-focused systems, economies, live ops and user experiences.">
+<meta property="og:image" content="https://www.chrismisenas.com/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="Homepage of a designer who works on both systems and interfaces, and runs the indie game studio Monotoy Studio. A draggable line splits the page into two layers: a dark, tactile interface and a lilac blueprint of the system beneath it. Includes a small working economy with a press button and upgrades, collectable achievements, and two game design case studies, each with a small playable model.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700&family=Geist:wght@400..700&display=swap">
+<style>
+:root{color-scheme:dark;--s:calc(100vw - clamp(30px,7vw,110px));--night:#17131d;--lilac:#b8a2ec;--ink:#1d1430;--hot:#ff5b35}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--night);font:17px/1.5 Geist,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}a{color:inherit}
+button,input{font:inherit;color:inherit}
+main{overflow-x:clip}.two{display:grid}.two>div{grid-area:1/1;padding-inline:max(5vw,32px) max(9vw,40px)}
+.ui{background:var(--night);color:#f3eefb;--soft:#aea4bd;--rule:#352d40}
+.sys{margin-bottom:-1px;background:var(--lilac);color:var(--ink);--soft:#43335f;--rule:#1d143059;clip-path:inset(0 0 0 var(--s))}
+.wrap{max-width:1320px;margin-inline:auto;position:relative}
+.soft{color:var(--soft)}
+nav{display:flex;justify-content:space-between;align-items:center;min-height:76px;font-weight:550}
+nav span{display:flex;gap:clamp(18px,3vw,38px)}nav a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}nav a:hover{text-decoration:underline;text-underline-offset:6px}
+h1{font-size:clamp(42px,7vw,104px);line-height:.98;letter-spacing:-.05em;font-weight:600;max-width:12.5em;padding-block:clamp(20px,3.4vh,44px) 22px;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,68px);line-height:1;letter-spacing:-.045em;font-weight:600}
+.sys h1,.sys h2{color:var(--lilac);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill}
+.lead{max-width:47ch;font-size:19px;color:var(--soft)}
+
+/* the instrument: same parts, drawn twice */
+.inst{position:relative;display:grid;grid-template-columns:1fr 1.05fr 1.25fr;margin:clamp(28px,4.5vh,52px) -3.5vw clamp(80px,11vh,130px) 0;border-radius:28px}
+.ui .inst{background:#221c2a;box-shadow:inset 0 1px 0 #ffffff14,inset 0 -1px 0 #0008,0 30px 50px -20px #0009}
+.sys .inst{outline:1.5px solid var(--ink)}
+.zone{padding:24px clamp(18px,2.4vw,36px) 30px;display:grid;grid-template-rows:auto 1fr;gap:20px;min-height:330px}
+.zone+.zone{border-left:1px solid var(--rule)}
+.zone{position:relative}.mute{position:absolute;top:14px;right:14px;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--soft);cursor:pointer;display:grid;place-items:center}.mute:hover{color:inherit}
+.mute svg{width:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.mute .off,.mute[aria-pressed=false] .on{display:none}.mute[aria-pressed=false] .off{display:inline}
+.zone>p{font-weight:550}.zone>p b{font-weight:400;color:var(--soft);margin-left:.5em}
+.zone>div{display:grid;align-content:center;justify-items:center;gap:18px;position:relative}
+.knob{width:164px;height:164px;border-radius:50%;border:0;cursor:pointer;font-weight:600;font-size:22px;touch-action:manipulation;transition:transform .12s,box-shadow .12s}
+.ui .knob{background:linear-gradient(#cdbcf5,#a78fe0);color:var(--ink);box-shadow:inset 0 2px 1px #fff9,inset 0 -5px 10px #6e55aa66,0 0 0 11px #17121d,0 0 0 12px #ffffff17,0 20px 30px 4px #0009}
+.ui .knob.down{transform:translateY(4px) scale(.975);box-shadow:inset 0 3px 8px #6e55aa,inset 0 0 0 #fff0,0 0 0 11px #17121d,0 0 0 13px var(--lilac),0 6px 12px 4px #0009}
+.sys .knob{background:var(--lilac);outline:1.5px solid var(--ink);box-shadow:0 0 0 11px var(--lilac),0 0 0 12.5px var(--ink)}
+.sys .knob.down{background:var(--hot)}
+.num{--n:clamp(76px,9vw,132px);font-size:calc(var(--n)*var(--k,1));height:calc(var(--n)*.86 + 16px);display:flex;align-items:center;justify-content:center;white-space:nowrap;line-height:1;letter-spacing:-.06em;font-weight:600;font-variant-numeric:tabular-nums;padding:8px 14px}
+.sys .num{background:var(--lilac);outline:1.5px dashed var(--ink)}
+.bar{width:min(100%,260px);height:12px;border-radius:9px;overflow:hidden}.ui .bar{background:#120e17;box-shadow:inset 0 1px 3px #000}.sys .bar{outline:1.5px solid var(--ink)}
+.bar i{display:block;height:100%;border-radius:9px}.ui .bar i{background:var(--lilac)}.sys .bar i{background:repeating-linear-gradient(115deg,var(--ink) 0 1.5px,#0000 1.5px 6px)}
+.flip{display:inline-grid;justify-items:start}.flip>*{grid-area:1/1;font-style:normal}
+.flip i{animation:out .3s var(--d,0s) ease-in both}.flip .in{transform-origin:20% 60%;animation:in .75s calc(var(--d,0s) + .16s) cubic-bezier(.2,.8,.3,1) both}
+.gain{--d:.3s;--big:1.35}.ui{--pop:#d9c8ff;--halo:#b8a2ec}.sys{--pop:#c8330f;--halo:#fff}
+@keyframes out{to{transform:translateY(-105%);opacity:0}}
+@keyframes in{0%{transform:translateY(95%) scale(.7);opacity:0}38%{transform:translateY(0) scale(var(--big,1.7));opacity:1;color:var(--pop);text-shadow:0 0 14px var(--halo)}62%{transform:scale(var(--big,1.7));color:var(--pop);text-shadow:0 0 14px var(--halo)}100%{transform:none;text-shadow:0 0 14px #0000}}
+.ready{font-weight:550;animation:breathe 2.8s ease-in-out infinite}.ui .ready{--glow:#c9b4ff;color:#e6dbff}.sys .ready{--glow:#fff;color:var(--ink)}
+@keyframes breathe{0%,100%{text-shadow:0 0 5px #0000,0 0 12px #0000}50%{text-shadow:0 0 8px var(--glow),0 0 22px var(--glow)}}
+.up{width:100%;max-width:340px;min-height:60px;padding:0 22px;border:0;border-radius:16px;display:flex;justify-content:space-between;align-items:center;font-weight:600;cursor:pointer;transition:transform .12s,background .2s,color .2s}
+.ui .up{background:#372e43;color:#c0b5cf;box-shadow:inset 0 1px 0 #ffffff1c}.ui .up.can{background:#f3eefb;color:var(--ink);box-shadow:0 0 34px #b8a2ec66}.up.can:active{transform:scale(.98)}
+.sys .up{background:var(--lilac);outline:1.5px solid var(--ink)}.sys .up.can{background:var(--hot)}
+.pace{width:100%;max-width:340px;display:grid;gap:6px}
+.pace ul{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;height:62px;align-items:end}
+.pace li{height:var(--h);border-radius:4px;transition:height .25s}.ui .pace li{background:#4b405a}.ui .pace li.now{background:var(--lilac)}.sys .pace li{outline:1.5px solid var(--ink)}.sys .pace li.now{background:var(--ink)}
+.pace label{display:flex;justify-content:space-between;font-size:15px;margin-top:8px}
+.pace em{font-style:normal;font-size:15px;line-height:1.4;min-height:2.8em;color:var(--soft)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:-6px 0;background:none;cursor:pointer;touch-action:pan-y}
+input::-webkit-slider-runnable-track{height:4px;border-radius:9px;background:var(--rule)}input::-moz-range-track{height:4px;background:var(--rule)}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-12px;border-radius:50%;background:#f3eefb;border:0;box-shadow:0 3px 8px #0008}input::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#f3eefb;border:0}
+.sys input::-webkit-slider-thumb{background:var(--lilac);border:1.5px solid var(--ink);box-shadow:none}.sys input::-moz-range-thumb{background:var(--lilac);border:1.5px solid var(--ink)}
+.wire{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.wire path{fill:none;stroke:var(--ink);stroke-width:1.5}.wire circle{fill:var(--hot)}.wire text{font-size:15px;font-weight:550;fill:var(--ink);paint-order:stroke;stroke:var(--lilac);stroke-width:7px}
+
+/* work */
+.work{padding-block:clamp(56px,8vw,110px);border-top:1px solid var(--rule)}
+.work h2{margin-bottom:clamp(28px,4vw,56px)}
+.item{display:grid;grid-template-columns:1.1fr 1.15fr 1fr;gap:6px 4vw;align-items:center;min-height:108px;padding-block:18px;border-top:1px solid var(--rule)}
+.item h3{font-size:clamp(21px,2vw,28px);line-height:1.12;letter-spacing:-.025em;font-weight:600}
+.item>:last-child{justify-self:end;white-space:nowrap;font-variant-numeric:tabular-nums}
+.item svg{width:min(100%,250px);height:70px;fill:none;stroke:var(--ink);stroke-width:1.5}.item svg .f{fill:var(--ink)}.item svg .h{fill:var(--hot);stroke:none}
+.studio{padding-block:clamp(56px,8vw,110px);border-top:1px solid var(--rule)}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:20px}.head span{white-space:nowrap}.studio .lead{margin-bottom:clamp(28px,4vw,56px)}
+.note{font-size:16px;padding-top:22px;border-top:1px solid var(--rule);text-wrap:pretty}.note span{display:block;max-width:66ch}.note a{color:var(--link);text-underline-offset:4px}.ui .note{--link:#f3eefb}.sys .note{--link:var(--ink)}
+.end{padding-block:clamp(56px,8vw,110px) 150px;border-top:1px solid var(--rule);display:grid;grid-template-columns:1.1fr 1fr;gap:28px 4vw;align-items:end}
+.end p+p{margin-top:12px}.links{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center;font-weight:550}.links a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:5px}.links a:hover{text-decoration-thickness:2px}.links .cv{min-height:44px;padding:0;border:0;background:none;font-weight:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:5px}.links .cv:hover{text-decoration-thickness:2px}
+
+/* achievement HUD: angled plates and hex badges. A badge drops in, then the plate opens out from behind it */
+#toast,#case{--tone:#b8a2ec;--lit:#d6c8fa;--game:"Barlow Condensed","Arial Narrow",sans-serif}
+#toast.gold,#case .gold{--tone:#f0b94f;--lit:#ffe3a1}
+.hex{--hex:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);position:relative;display:grid;place-items:center;clip-path:var(--hex);background:#0f0b14;color:var(--ink);font-style:normal}
+.hex::before{content:"";position:absolute;inset:4px;clip-path:var(--hex);background:linear-gradient(var(--lit) 50%,var(--tone) 50%)}
+.hex svg{position:relative;width:46%;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:square;stroke-linejoin:miter}
+#toast{--w:min(520px,100vw - 20px);position:fixed;z-index:9;top:14px;left:50%;width:var(--w);height:104px;margin-left:calc(var(--w)/-2);padding:0;border:0;background:none;color:#f3eefb;text-align:left;cursor:pointer;filter:drop-shadow(0 0 2px #000c) drop-shadow(0 0 12px #000b) drop-shadow(0 6px 22px #000a);
+ transform:translateY(-150px);visibility:hidden;transition:transform .3s .24s cubic-bezier(.6,0,.9,.5),visibility 0s .54s}
+#toast.show{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.2,1.5,.4,1),visibility 0s}
+#toast .hex{position:absolute;z-index:1;left:0;top:0;width:92px;height:104px;transform:translateX(calc(var(--w)/2 - 46px));transition:transform .24s ease-in}
+#toast .bar2{position:absolute;inset:10px 0 10px 42px;clip-path:inset(0 50% 0 46%);transition:clip-path .24s ease-in}
+#toast.show .hex{transform:none;transition:transform .42s .5s cubic-bezier(.2,.9,.2,1)}#toast.show .bar2{clip-path:inset(0);transition:clip-path .42s .5s cubic-bezier(.2,.9,.2,1)}
+.plate{height:100%;display:grid;grid-template-columns:1fr auto;align-items:stretch;background:#2a2136;clip-path:polygon(0 0,100% 0,calc(100% - 18px) 100%,0 100%);border-top:3px solid var(--tone)}
+.plate>div{align-self:center;padding:0 24px 0 68px}
+.plate b,#case li b{display:block;font:italic 700 27px/1 var(--game);letter-spacing:.005em}.plate span{display:block;font-size:14px;line-height:1.4;color:#cfc4de;margin-top:6px}
+.plate em{display:grid;place-items:center;padding:0 32px 0 28px;font:italic 700 28px/1 var(--game);color:var(--ink);background:var(--tone);clip-path:polygon(18px 0,100% 0,100% 100%,0 100%)}
+#toast.show .plate::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,#0000 42%,#fff6 50%,#0000 58%);transform:translateX(-100%);animation:shine .7s 1s ease-out}
+@keyframes shine{to{transform:translateX(100%)}}
+
+/* the menu option that lands after the first achievement */
+.trophy{display:none;position:relative;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;font-weight:inherit;cursor:pointer}.trophy.in{display:inline-flex}
+.trophy svg{width:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.trophy b{font-weight:inherit}.trophy:hover b{text-decoration:underline;text-underline-offset:6px}
+.ui .trophy{--flare:#ffd37a}.sys .trophy{--flare:#c8330f}
+.trophy.drop{animation:slam 1.25s both,flare 2.6s both}.trophy.drop::after{content:"";position:absolute;inset:4px -16px;border-radius:30px;border:2px solid var(--flare);animation:ring .8s .42s cubic-bezier(.1,.7,.3,1) both}
+.trophy.drop::before{content:"";position:absolute;left:50%;bottom:50%;width:min(100%,60px);height:210px;translate:-50% 0;background:linear-gradient(#0000,var(--flare));clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);transform-origin:bottom;animation:beam .62s both;pointer-events:none}
+.trophy.drop~a,nav:has(.drop)>a{animation:jolt .55s .42s both}
+.trophy.bump{animation:bump .6s both,flare 1.1s both}@keyframes bump{0%{transform:none}22%{transform:translateY(5px) scale(1.12,.72)}48%{transform:translateY(-11px) scale(.95,1.1)}74%{transform:none}84%{transform:scale(1.04,.94)}100%{transform:none}}
+@keyframes beam{0%{opacity:0;transform:scaleY(1)}30%{opacity:.75}68%{opacity:.6;transform:scaleY(1)}100%{opacity:0;transform:scaleY(0)}}
+nav .sparks{position:absolute;left:50%;top:50%;display:block;pointer-events:none}.sparks i{position:absolute;width:14px;height:3px;margin:-1.5px 0 0 -7px;border-radius:2px;background:var(--flare);opacity:0;animation:spark .6s var(--t) cubic-bezier(.1,.7,.3,1) both}
+@keyframes spark{0%{transform:rotate(var(--a)) translateX(10px) scaleX(.4);opacity:1}60%{opacity:1}100%{transform:rotate(var(--a)) translateX(var(--r)) scaleX(1.2);opacity:0}}
+@keyframes slam{0%{transform:translateY(-230px) scale(3.4);animation-timing-function:cubic-bezier(.6,0,.95,.6)}34%{transform:none;animation-timing-function:ease-out}41%{transform:translateY(7px) scale(1.26,.52)}58%{transform:translateY(-13px) scale(.95,1.1);animation-timing-function:ease-in}74%{transform:none;animation-timing-function:ease-out}79%{transform:translateY(2px) scale(1.05,.9)}89%{transform:translateY(-5px)}100%{transform:none}}
+@keyframes flare{0%,60%{color:var(--flare)}}
+@keyframes ring{from{transform:scale(.7);opacity:1}to{transform:scale(1.5,2.1);opacity:0}}
+@keyframes jolt{22%{transform:translateY(11px)}50%{transform:translateY(-4px)}75%{transform:translateY(2px)}}
+
+.plate span,#case li div span{text-wrap:balance}
+
+/* the resume */
+#paper::backdrop{background:#0b0810d9;animation:dim .25s}
+#paper.closing::backdrop{animation:dim .3s .3s reverse both}
+/* its blueprint: a copy of the page that the orange line wipes away on the way in, and draws back on the way out */
+#paper .draft{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;pointer-events:none;background:linear-gradient(#1d143014 1px,#0000 1px) 0 0/100% 32px,linear-gradient(90deg,#1d143014 1px,#0000 1px) 0 0/32px 100%,#b8a2ec}
+#paper .draft *{color:var(--ink);background:none;border-color:var(--ink);text-decoration-color:var(--ink)}#paper .draft :is(.bar3,.put){background:none}#paper .draft .put{box-shadow:inset 0 0 0 1.5px var(--ink)}#paper .draft li::before{background:none;box-shadow:inset 0 0 0 1.5px var(--ink)}
+#paper .draft h2{color:#b8a2ec;-webkit-text-stroke:2.5px var(--ink);paint-order:stroke fill}#paper .draft :is(article,dl){outline:1.5px dashed #1d143080;outline-offset:7px}
+#paper .scan{position:absolute;z-index:3;left:0;right:0;top:-2px;height:4px;background:var(--hot);box-shadow:0 0 22px 3px #ff5b3599;pointer-events:none}
+#paper{border:0;padding:0;width:min(860px,100vw - 24px);max-width:none;max-height:calc(100dvh - 24px);border-radius:20px;background:#fff;color:#1c1722;overflow:hidden}#paper[open]{display:flex;flex-direction:column}
+#paper .page{overflow-y:auto;overscroll-behavior:contain;font-size:16px;line-height:1.5}#paper .bar3{flex:none;display:flex;justify-content:flex-end;padding:12px 14px;background:#121015}#paper .put{min-height:44px;padding:0 18px;border:0;border-radius:12px;background:#f3eefb;color:var(--ink);font-weight:600;cursor:pointer}
+#paper header{background:#121015;color:#f3eefb;padding:4px clamp(22px,7vw,64px) 30px}#paper h2{font-size:clamp(32px,5.6vw,46px);outline:0!important}#paper header p{display:flex;flex-wrap:wrap;gap:2px 20px;margin-top:10px}#paper header p b{color:#c3b0f2;font-weight:600}#paper header p+p{font-size:15px;color:#cfc4de}
+#paper section{padding:30px clamp(22px,7vw,64px) 0}#paper section:last-child{padding-bottom:48px}#paper h3{font-size:21px;line-height:1.2;font-weight:600;letter-spacing:-.01em;padding-bottom:9px;border-bottom:3px solid #b8a2ec}
+#paper dl{margin:14px 0 0}#paper dl div{display:grid;grid-template-columns:110px 1fr;margin-top:5px}#paper dt{font-weight:600}#paper dd{margin:0}
+#paper article{display:grid;grid-template-columns:1fr auto;gap:0 20px;margin-top:20px}#paper h4{margin:0;font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-.015em}#paper time{color:#625a6c;font-size:15px;line-height:26px}#paper article p{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 14px}#paper article p b{font-weight:600}#paper article p span{color:#625a6c}
+#paper article ul{grid-column:1/-1;margin-top:6px}#paper li{position:relative;padding-left:20px;margin-top:5px}#paper li::before{content:"";position:absolute;left:3px;top:.6em;width:6px;height:6px;border-radius:50%;background:#7d62cf}
+@media(max-width:560px){#paper article{grid-template-columns:1fr}#paper dl div{grid-template-columns:1fr;margin-top:10px}}
+
+/* the achievements screen */
+#case{width:min(620px,100vw - 24px);max-height:min(800px,100dvh - 24px);padding:0;border:0;background:none;color:#f3eefb;overflow:visible;filter:drop-shadow(0 30px 40px #000b)}
+#case[open]{display:flex;flex-direction:column;animation:enter .32s cubic-bezier(.2,.9,.25,1)}#case::backdrop{background:#0b0810d9;animation:dim .25s}
+#case.closing{animation:leave .26s ease-in forwards}#case.closing::backdrop{animation:dim .26s reverse forwards}
+@keyframes enter{from{transform:translateX(-36px);opacity:0}}@keyframes leave{to{transform:translateX(30px);opacity:0}}@keyframes dim{from{opacity:0}}
+#case header{flex:none;padding:14px 26px 16px;display:flex;justify-content:space-between;align-items:center;gap:16px;background:#b8a2ec;color:var(--ink)}
+#case h2{font:italic 700 clamp(38px,9.5vw,62px)/.95 var(--game);letter-spacing:-.005em;text-transform:uppercase}
+#case header p{font:italic 700 clamp(26px,6vw,36px)/1 var(--game);white-space:nowrap}#case header p b{font-size:1.65em;font-weight:700}
+.sheet{min-height:0;display:flex;flex-direction:column;padding:20px 26px 22px;background:#1b1523;clip-path:polygon(0 0,100% 0,100% calc(100% - 30px),calc(100% - 30px) 100%,0 100%)}
+.meter{flex:none;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px;margin-bottom:16px}.meter i{height:12px;background:#372d44;clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%)}.meter i.on{background:#b8a2ec}.meter.gold i.on{background:var(--tone)}
+#case ul{overflow-y:auto;overscroll-behavior:contain;display:grid;grid-auto-rows:max-content;gap:6px;scrollbar-width:thin;scrollbar-color:#5b4d6e #0000}
+#case li{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;min-height:72px;padding:10px 34px 10px 22px;background:linear-gradient(100deg,#43365a,#2d2439 70%);clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);animation:row .34s calc(var(--i)*35ms + 90ms) cubic-bezier(.2,.9,.25,1) both}
+@keyframes row{from{transform:translateX(-28px);opacity:0}}
+#case li .hex{width:47px;height:53px}#case li b{font-size:25px}#case li div span{display:block;font-size:14px;line-height:1.4;color:#cfc4de;margin-top:5px}
+#case li.gold{background:linear-gradient(100deg,#6b4f22,#33281f 70%)}
+#case li.locked{background:#241c2e}#case li.locked .hex{color:#9384a8}#case li.locked .hex::before{background:#2f263b}#case li.locked b,#case li.locked div span{color:#9c90ad;letter-spacing:.08em}
+#case footer{flex:none;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;padding-right:14px}
+#case footer button{min-height:48px;border:0;cursor:pointer;font:italic 700 23px/1 var(--game);background:none;padding:0 4px;color:#b9aec8}#case .reset:hover{color:#f3eefb}#case .reset.sure{color:#ff9d85}
+#case footer .shut{order:2;padding:0 34px;background:#f3eefb;color:var(--ink);clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);transition:background .15s}#case footer .shut:hover{background:#b8a2ec}#case footer .shut:active{background:#a78fe0}
+#case footer .shut:focus-visible{outline:0!important;background:var(--hot)}
+
+/* 100%: the Press button follows the dragger into gold, on both layers */
+body:has(#seam.gold) .ui .knob{background:linear-gradient(#ffe3a1,#e9ae45);box-shadow:inset 0 2px 1px #fffb,inset 0 -5px 10px #a86a1266,0 0 0 11px #17121d,0 0 0 12px #ffcf6a40,0 0 54px 6px #ffcf6a38,0 20px 30px 4px #0009}
+body:has(#seam.gold) .ui .knob.down{box-shadow:inset 0 3px 8px #a86a12,inset 0 0 0 #fff0,0 0 0 11px #17121d,0 0 0 13px #f0b94f,0 0 40px 4px #ffcf6a38,0 6px 12px 4px #0009}
+body:has(#seam.gold) .sys .knob{background:#f0b94f}body:has(#seam.gold) .sys .knob.down{background:#d4952c}
+body:has(#seam.fresh) .knob{animation:gilt 1.1s ease-out}@keyframes gilt{0%{filter:brightness(2.2) saturate(.4)}100%{filter:none}}
+
+/* case study: a second view of the same page */
+[hidden]{display:none!important}
+.item{position:relative}.more{display:inline-flex;align-items:center;gap:8px;margin-top:6px;font-weight:550;color:var(--go);text-underline-offset:5px}.more::after{content:"";position:absolute;inset:0}.ui{--go:#c9b4ff}.sys{--go:var(--ink)}.item:hover .more{text-decoration-thickness:2px}
+.tale{animation:dim .4s}
+.cs{padding-block:clamp(48px,6.5vw,96px);border-top:1px solid var(--rule)}.cs h2{font-size:clamp(32px,3.8vw,56px);margin-bottom:22px}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:550;text-underline-offset:5px}
+.open h1{padding-block:14px 22px}.facts{display:flex;flex-wrap:wrap;gap:16px clamp(28px,4.5vw,72px);margin:34px 0 0}.facts dt{color:var(--soft);font-size:15px}.facts dd{margin:0;font-weight:550}
+.shot{margin:clamp(32px,5vh,56px) -3.5vw clamp(56px,8vw,96px) 0;aspect-ratio:var(--r,1600/924);border-radius:24px;overflow:hidden}.shot>*{display:block;width:100%;height:100%;object-fit:cover;object-position:0 50%}
+.sys .shot{outline:1.5px solid var(--ink)}.shot svg{fill:none;stroke:var(--ink);stroke-width:2.5}.shot text{fill:var(--ink);stroke:none;font-size:32px;font-weight:600}.shot .s{font-size:27px;font-weight:450}.shot .hot{fill:var(--hot)}.shot .dash{stroke-dasharray:9 8}
+.split{display:grid;grid-template-columns:1fr 1.35fr;gap:24px 5vw;align-items:start}.split p{max-width:58ch;font-size:19px}.split p+p{margin-top:16px}
+.gap{margin-top:22px;padding:16px 18px;border:1.5px dashed var(--soft);border-radius:14px;font-size:16px!important;color:var(--soft)}.gap b{font-weight:600;color:var(--go)}
+.parts{display:grid;grid-template-columns:repeat(2,1fr);gap:0 5vw}.parts li{padding:22px 0 26px;border-top:1px solid var(--rule)}.parts h3{font-size:24px;letter-spacing:-.025em;line-height:1.2;font-weight:600;margin-bottom:6px}
+.booth{margin:30px -3.5vw 0 0;border-radius:28px;display:grid;grid-template-columns:1.7fr 1fr}.ui .booth{background:#221c2a;box-shadow:inset 0 1px 0 #ffffff14,inset 0 -1px 0 #0008,0 30px 50px -20px #0009}.sys .booth{outline:1.5px solid var(--ink)}
+.booth>div{padding:26px clamp(18px,2.4vw,34px) 30px;display:flex;flex-direction:column;gap:16px}.booth>div+div{border-left:1px solid var(--rule)}
+.stars{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;flex:1}
+.star{border:0;border-radius:18px;padding:18px;text-align:left;cursor:pointer;display:grid;align-content:start;gap:10px;transition:background .2s,transform .12s}.star:active{transform:scale(.98)}
+.ui .star{background:#2f263a;box-shadow:inset 0 1px 0 #ffffff14}.ui .star[aria-pressed=true]{background:#4a3c60;box-shadow:inset 0 0 0 2px var(--lilac)}.sys .star{background:none;outline:1.5px solid var(--ink)}.sys .star[aria-pressed=true]{background:#ffffff40;outline-width:3px}
+.star b{font-size:20px;line-height:1.2;letter-spacing:-.02em;font-weight:600}.star small{font-size:15px;line-height:1.35;color:var(--soft)}.star .rule{min-height:2.7em}
+.met{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:5px;font-size:15px}.met i{grid-column:1/-1;height:8px;border-radius:6px;overflow:hidden}.met i::after{content:"";display:block;height:100%;width:var(--v);transition:width .4s}
+.ui .met i{background:#120e17}.ui .met i::after{background:var(--lilac)}.ui .met.low i::after{background:var(--hot)}.sys .met i{outline:1.5px solid var(--ink)}.sys .met i::after{background:var(--ink)}.sys .met.low i::after{background:var(--hot)}
+.cash{font-size:clamp(44px,4.6vw,68px);line-height:1;letter-spacing:-.05em;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.shows{display:grid;grid-template-columns:repeat(8,1fr);height:90px;margin:auto -3px 0}.shows button{width:100%;height:100%;padding:0 3px;border:0;background:none;display:flex;align-items:flex-end;cursor:pointer;border-radius:6px}.shows button:disabled{cursor:default}.shows i{flex:1;height:var(--h);min-height:4px;border-radius:4px;transition:height .3s,background .15s,opacity .15s}.ui .shows i{background:#3b3247}.ui .shows .on i{background:var(--lilac)}.sys .shows i{outline:1.5px solid var(--ink)}.sys .shows .on i{background:var(--ink)}.ui .shows .see i{background:#f3eefb}.shows.peek .on:not(.see) i{opacity:.45}.sys .shows .see i{background:var(--hot)}.took{font-size:15px;line-height:1.5;min-height:3em;color:var(--soft)}.took b{color:var(--ink);font-weight:600}.ui .took b{color:#f3eefb}
+.said{min-height:4.4em;font-size:16px;line-height:1.45;color:var(--soft)}.booth .up{max-width:none;justify-content:center}
+
+.shot .m text{font-size:21px}.shot .m .s{font-size:17px}.shot .m{stroke-width:1.8}
+.pair{margin-top:30px}.pair>div{padding-top:24px;border-top:1px solid var(--rule)}.pair p{max-width:46ch}.eg{margin-top:16px;color:var(--soft)}.parts .eg li{padding:9px 0;font-size:16px}
+.purse{gap:22px}.purse>div{border:0;border-radius:22px;padding:18px 18px 26px}.ui .purse>div{background:#221c2a;box-shadow:inset 0 1px 0 #ffffff14}.sys .purse>div{outline:1.5px solid var(--ink)}.purse h3,.purse p{margin-inline:8px}
+.coin{height:168px;margin-bottom:22px;border-radius:12px;display:grid;place-items:center;padding:12px}.ui .coin{background:#0a080e}.coin img{height:46px;max-width:100%;object-fit:contain}.coin svg{width:100%;max-width:470px;fill:none;stroke:var(--ink);stroke-width:1.8}.coin text{fill:var(--ink);stroke:none;font-size:17.5px;font-weight:600;text-anchor:middle}.coin .full{fill:var(--ink)}.coin .inv{fill:var(--lilac)}.coin circle{fill:var(--hot);stroke:none}
+@media(min-width:641px){.pair:not(.purse)>div{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;align-content:start}}blockquote{margin:30px 0;padding-left:24px;border-left:3px solid var(--go)}.split blockquote p{font-size:clamp(21px,2vw,26px);line-height:1.35;letter-spacing:-.02em;font-weight:500;max-width:34ch}blockquote footer{margin-top:16px;font-size:16px}blockquote a{color:var(--soft);text-underline-offset:4px}
+.model{margin:16px -3.5vw 0 0;max-width:none!important;text-align:center;font-style:italic;font-size:13px!important}
+.wide{margin:clamp(28px,4vw,48px) 0 0;aspect-ratio:16/9;border-radius:18px;overflow:hidden}.wide>*{display:block;width:100%;height:100%;object-fit:cover;object-position:100% 50%}.sys .wide{outline:1.5px solid var(--ink)}.wide svg{fill:none;stroke:var(--ink);stroke-width:1.8}.wide text{fill:var(--ink);stroke:none;font-size:21px;font-weight:600}.wide .s{font-size:17px;font-weight:450}.wide .full{fill:var(--ink)}
+.folk{display:grid;gap:22px;flex:1;align-content:space-around}.folk li{display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:baseline}.folk b{font-size:20px;letter-spacing:-.02em;font-weight:600}.folk small{font-size:15px;color:var(--soft);grid-column:1/-1}.folk .end2{font-size:16px;font-weight:550}
+.track{grid-column:1/-1;height:30px;margin-top:8px;border-radius:8px;overflow:hidden;position:relative}.ui .track{background:#120e17}.sys .track{outline:1.5px solid var(--ink)}.track::before{content:"";display:block;height:100%;width:var(--v);transition:width .25s}.ui .track::before{background:var(--lilac)}.sys .track::before{background:repeating-linear-gradient(115deg,var(--ink) 0 1.5px,#0000 1.5px 7px)}
+.ui .bad .track::before{background:var(--hot)}.sys .bad .track::before{background:var(--hot)}.track::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#0000 0 calc(10% - 1.5px),var(--tick) calc(10% - 1.5px) 10%)}.ui .track{--tick:#0b081066}.sys .track{--tick:#1d143040}
+.dial label{display:flex;justify-content:space-between;gap:12px;font-weight:550}.dial label span:last-child{font-variant-numeric:tabular-nums}.dial input{margin:0}.booth .verdict{min-height:6em;font-size:18px;line-height:1.45;margin-top:auto}
+.pic{border-radius:18px;overflow:hidden;aspect-ratio:968/544}.pic>*{display:block;width:100%;height:100%;object-fit:cover}.sys .pic{outline:1.5px solid var(--ink)}.pic svg{fill:none;stroke:var(--ink);stroke-width:2}.pic text{fill:var(--ink);stroke:none;font-size:24px;font-weight:600}
+
+/* the seam */
+#veil{position:fixed;inset:0;z-index:8;display:none;overflow:hidden}#veil.on{display:block}
+#veil .board{position:absolute;inset:0;background:var(--lilac);color:var(--ink);will-change:clip-path;display:grid;place-items:center}#veil .board>div{width:min(86vw,1180px);will-change:transform}
+#veil .grid{position:absolute;inset:0;background:linear-gradient(#1d14301c 1px,#0000 1px) 0 0/100% 56px,linear-gradient(90deg,#1d14301c 1px,#0000 1px) 0 0/56px 100%}
+#veil p{position:relative;width:fit-content;font-size:clamp(52px,12.5vw,196px);line-height:1;letter-spacing:-.05em;font-weight:600;white-space:nowrap;color:var(--lilac);-webkit-text-stroke:4px var(--ink);paint-order:stroke fill}#veil p.long{font-size:clamp(40px,9vw,140px)}
+#veil p::after{content:attr(data-t);position:absolute;inset:0;color:var(--ink);-webkit-text-stroke:0;clip-path:inset(-10% 100% -20% -5%)}#veil.in p::after{clip-path:inset(-10% -5% -20% -5%);transition:clip-path .5s cubic-bezier(.6,0,.2,1) .3s}
+#veil svg{display:block;width:100%;height:auto;margin-top:clamp(20px,4vh,48px);fill:none;stroke:var(--ink);stroke-width:.8}#veil svg *{stroke-dasharray:1.06 1.06;stroke-dashoffset:1.06}#veil.in svg *{stroke-dashoffset:0;transition:stroke-dashoffset .6s cubic-bezier(.5,0,.2,1) .14s}#veil svg .f{fill:#1d1430}#veil svg .h{fill:var(--hot);stroke:none}#veil svg .f,#veil svg .h{opacity:0}#veil.in svg .f,#veil.in svg .h{opacity:1;transition:opacity .25s .45s}
+#veil .edge{position:absolute;top:0;bottom:0;left:-2px;width:4px;background:var(--hot);box-shadow:0 0 26px 3px #ff5b3599;will-change:transform}body:has(#seam.gold) #veil .edge{background:#f0b94f;box-shadow:0 0 26px 3px #f0b94f99}
+#seam{position:fixed;z-index:5;top:0;bottom:0;left:var(--s);width:36px;margin-left:-18px;cursor:ew-resize;touch-action:pan-y;outline:0}
+#seam::before{content:"";position:absolute;left:17px;top:0;bottom:0;width:2px;background:var(--hot)}
+#grip{--d:60px;position:absolute;left:50%;bottom:30px;width:var(--d);height:var(--d);margin-left:calc(var(--d)/-2);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font-weight:600;font-size:16px}
+/* each side label waits behind the button and slides out of it */
+.tab{position:absolute;top:4px;bottom:4px;width:126px;overflow:hidden;pointer-events:none}
+.tab.l{right:50%;border-radius:30px 0 0 30px}.tab.r{left:50%;border-radius:0 30px 30px 0}
+.tab button{width:100%;height:100%;border:0;cursor:pointer;visibility:hidden;transition:transform .42s cubic-bezier(.2,.9,.25,1),visibility 0s .42s}
+.tab.l button{background:#f3eefb;color:var(--ink);padding:0 30px 0 0;border-radius:30px 0 0 30px;transform:translateX(100%)}
+.tab.r button{background:var(--ink);color:#f3eefb;padding:0 0 0 30px;border-radius:0 30px 30px 0;transform:translateX(-100%)}
+#seam.open .tab{pointer-events:auto}#seam.open .tab button{transform:none;visibility:visible;transition-delay:0s}
+#grip i{position:absolute;inset:0;border-radius:50%;background:var(--hot);display:grid;place-items:center;cursor:grab;box-shadow:0 6px 18px #0007;transition:transform .18s,box-shadow .18s,background .18s}
+#grip svg{width:32px;overflow:visible;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#grip path{animation:pull 2.6s ease-in-out infinite}#grip path+path{--k:-1}
+@keyframes pull{0%,100%{transform:translateX(calc(var(--k,1)*2.2px))}50%{transform:translateX(calc(var(--k,1)*-2.2px))}}
+#seam.held,#seam.held i{cursor:grabbing}
+#seam.held i{transform:scale(.88);background:#dc3f1b;box-shadow:inset 0 3px 8px #7c1b04aa,0 0 0 7px #ff5b3559,0 2px 6px #0008}
+#seam.held path{animation-play-state:paused}
+/* the 100% reward */
+#seam::before{transition:background .8s}#seam.gold::before{background:#f0b94f}
+#seam.gold i{background:linear-gradient(#ffe3a1,#e9ae45);box-shadow:inset 0 2px 1px #fffb,inset 0 -4px 8px #a86a1266,0 6px 18px #0007,0 0 26px #ffcf6a80}#seam.fresh i{animation:gild .9s cubic-bezier(.2,1.4,.4,1)}
+#seam.gold svg{stroke:var(--ink)}@keyframes gild{0%{transform:scale(1)}35%{transform:scale(1.28)}100%{transform:scale(1)}}
+#seam.gold.held i{background:linear-gradient(#e9ae45,#d4952c);box-shadow:inset 0 3px 8px #7a4a08aa,0 0 0 7px #f0b94f59,0 2px 6px #0008}
+#hint{position:absolute;top:50%;right:calc(100% + 14px);transform:translateY(-50%);white-space:nowrap;padding:8px 14px;border-radius:20px;background:var(--night);color:#f3eefb;letter-spacing:.04em;opacity:0;pointer-events:none;transition:opacity .35s}
+#seam.left #hint{right:auto;left:calc(100% + 14px);background:var(--lilac);color:var(--ink)}
+#seam.tell #hint{opacity:1}
+:focus-visible{outline:3px solid var(--hot)!important;outline-offset:5px}#seam:focus-visible{outline:0!important}#seam:focus-visible i{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:860px){
+ .head{flex-wrap:wrap;gap:8px 16px;margin-bottom:14px}.head h2{flex:0 0 auto}
+ .inst{grid-template-columns:1fr}.zone{min-height:0;padding-block:20px 38px}.zone+.zone{border-left:0;border-top:1px solid var(--rule)}
+ .item{grid-template-columns:1.9fr 1fr}.item p{grid-column:1;grid-row:2}.item>:last-child{grid-column:2;grid-row:1/3}
+ .end{grid-template-columns:1fr}.lead{font-size:18px}nav{font-size:clamp(12.5px,3.75vw,17px)}nav span{gap:clamp(10px,3.2vw,38px)}#grip{--d:52px}.tab{width:112px}}
+@media(max-width:860px){.split,.booth{grid-template-columns:1fr}.booth>div+div{border-left:0;border-top:1px solid var(--rule)}.shot{aspect-ratio:var(--rp,3/4)}.wide{aspect-ratio:530/720}.booth .verdict{min-height:7.4em}}
+@media(max-width:640px){.parts,.stars{grid-template-columns:1fr}.pair:not(.purse){gap:26px}.coin{height:120px;padding:4px}.coin img{height:36px}.star .rule{min-height:0}.star{gap:8px}.trophy b{position:absolute;opacity:0;pointer-events:none}.trophy{justify-content:center;min-width:26px}#toast .hex{width:74px;height:84px;top:10px;transform:translateX(calc(var(--w)/2 - 37px))}#toast .bar2{left:34px}.plate b{font-size:23px}.plate span{font-size:13px;line-height:1.35;margin-top:5px}.plate>div{padding:0 10px 0 50px}.plate em{font-size:22px;padding:0 20px 0 24px}#case header{padding:12px 16px 14px}.sheet{padding:16px 14px 16px}#case li{gap:12px;padding:10px 24px 10px 16px}#case li b{font-size:22px}#case li div span{font-size:13px}}
+@media(max-width:350px){#toast{height:122px}#toast .hex{top:19px}.plate em{padding:0 16px 0 20px}#case h2{font-size:31px}#case header{gap:8px}#case header p{font-size:21px}#case footer button{font-size:20px;white-space:nowrap}#case footer .shut{padding:0 24px}}
+[tabindex="-1"]:focus{outline:0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main id="page"></main><main id="story" hidden></main><div id="floor" style="height:1px;margin-top:-1px"></div>
+<dialog id="paper" aria-labelledby="paper-title"><div class="bar3"><button class="put" type="button">Close</button></div><div class="page">
+<header>
+<h2 id="paper-title" tabindex="-1">Christopher Misenas</h2>
+<p><b>Senior Systems Designer</b><span>10+ Years of Industry Experience</span></p>
+<p><span>San Jose, CA or remote</span><span>chrismisenas.com</span></p>
+</header>
+<section><h3>Skills</h3><dl>
+<div><dt>Systems</dt><dd>Core loops, progression, economy modeling, ranked, monetization, live ops</dd></div>
+<div><dt>Tools</dt><dd>Excel, Unreal (Blueprints), Unity, Godot, Figma, Adobe Suite, AI agents</dd></div>
+<div><dt>Leadership</dt><dd>Cross-functional pods, mentorship, roadmaps, GDDs, PRDs, Agile/Scrum</dd></div>
+</dl></section>
+<section><h3>Experience</h3>
+<article><h4>Monotoy Studio</h4><time>Oct 2024 – Present</time><p><b>Game Designer and Design Consultant</b></p><ul>
+<li>Design consultant helping outside clients develop design pipelines and best practices.</li>
+<li>Designing and prototyping an original roguelike (Q1 2027) and a cozy MMO (Q3 2027).</li>
+<li>Rapid AI-assisted prototyping in Godot, Unreal, and Three.js using AI tools.</li>
+</ul></article>
+<article><h4>Skybound Entertainment</h4><time>Apr 2026 – Jul 2026</time><p><b>Senior Systems Designer</b><span>Invincible VS (fighting game; PC, console)</span></p><ul>
+<li>Owned all metagame systems after launch; began prototyping DLC and a new project.</li>
+<li>Shaped data-informed live-service roadmaps with product managers and data analysts.</li>
+<li>Designed onboarding (FTUE) features for different player cohorts.</li>
+</ul></article>
+<article><h4>Riot Games</h4><time>Mar 2022 – Apr 2026</time><p><b>Senior Game Designer and Product Owner</b><span>2XKO (live-service fighter; PC, console)</span></p><ul>
+<li>Product lead and owner of the Retention, Engagement, and Monetization (REM) pod; 2XKO debuted in the top three free-to-play downloads on PlayStation (US/Canada, January 2026).</li>
+<li>Designed and tuned the free-to-play economy, including currencies, sources and sinks, and pricing, for long-term engagement and balance.</li>
+<li>Shipped battle pass, leveling, missions, and mastery to drive DAU and retention.</li>
+<li>Led competitive multiplayer systems (ranked, leaderboards) and worked on matchmaking, MMR, placements, and season resets, with a focus on competitive integrity.</li>
+<li>Ran user research (UXR) playtests and focus groups, using player feedback to iterate.</li>
+<li>Led early monetization and cosmetics design, balancing player value with revenue goals.</li>
+</ul></article>
+<article><h4>Visual Concepts (2K)</h4><time>Aug 2020 – Mar 2022</time><p><b>Lead Game Designer</b><span>WWE 2K22 (simulation game; PC, console)</span></p><ul>
+<li>Shipped the MyGM mode revival as lead designer, from first concept to launch; the mode has returned in all four WWE 2K games since.</li>
+<li>Designed core management loops for drafting, budget, morale, and stamina.</li>
+<li>Prototyped the mode in Excel and tuned it for balanced competitive play.</li>
+<li>Ran UXR playtests, focus groups, and player feedback sessions to guide iteration.</li>
+<li>Designed roguelite features for a repeatable, high-engagement experience.</li>
+<li>Contributed to MyFaction, a card-collecting economy based on NBA 2K’s MyTeam.</li>
+</ul></article>
+<article><h4>Glu Mobile (now part of EA)</h4><time>Jun 2018 – Jul 2020</time><p><b>Senior Game Designer</b><span>Deer Hunter World, WWE Universe, MLB Tap Sports (F2P mobile)</span></p><ul>
+<li>Lead designer on Deer Hunter World from concept through beta, owning all core gameplay, metagame, and economy systems for a franchise with 250M+ downloads.</li>
+<li>Authored game design documents (GDDs) for progression, hunting, and energy economy.</li>
+<li>Led alpha and beta testing, using A/B tests to iterate on core loops and KPIs.</li>
+<li>Gathered player and focus group feedback throughout Deer Hunter’s development.</li>
+<li>Supported live ops events for WWE Universe and MLB Tap Sports (40M+ franchise downloads), focused on retention and monetization.</li>
+</ul></article>
+<article><h4>Jam City / TinyCo</h4><time>Mar 2015 – Jun 2018</time><p><b>Game Designer, Associate Producer</b><span>Futurama, Marvel Avengers Academy (F2P mobile)</span></p><ul>
+<li>Led the full redesign of Futurama from casual builder to midcore character-collection RPG, owning character tuning, kits, progression, and the overall economy.</li>
+<li>Helped turn Marvel Avengers Academy into a midcore RPG, tuning characters and events.</li>
+<li>Designed live events across the catalog, including strong IPs like Star Trek in Family Guy.</li>
+<li>Led and managed a live ops team of content managers, associate designers, and QA.</li>
+</ul></article>
+</section>
+<section><h3>Education</h3><article><h4>University of California, Santa Cruz</h4><time>2014</time><p><span>Bachelor of Arts, Art and Legal Studies</span></p></article></section>
+</div></dialog>
+<dialog id="case" aria-labelledby="case-title"><header><h2 id="case-title">Achievements</h2><p></p></header><div class="sheet"><div class="meter" aria-hidden="true"></div><ul></ul><footer><button class="shut" type="button">Close</button><button class="reset" type="button">Reset Progress</button></footer></div></dialog>
+<div role="status"><button id="toast" type="button" tabindex="-1"></button></div>
+<div id="veil" aria-hidden="true"><div class="board"><span class="grid"></span><div><p></p><svg viewBox="0 0 250 70"></svg></div></div><span class="edge"></span></div>
+<div id="seam" role="slider" tabindex="0" aria-label="Reveal the system under the screen" aria-valuemin="0" aria-valuemax="100"><div id="grip"><span class="tab l"><button type="button" tabindex="-1" data-to="1">Screen</button></span><span class="tab r"><button type="button" tabindex="-1" data-to="0">System</button></span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5"/><path d="M16 7l5 5-5 5"/></svg></i><span id="hint" aria-hidden="true">DRAG LEFT</span></div></div>
+<script>
+{
+const $=(q,e=document)=>e.querySelector(q),$$=(q,e=document)=>[...e.querySelectorAll(q)],clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const box=(x,y,w,c='')=>`<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${w}" rx="3"/>`,dot=(x,y,r=5,c='')=>`<circle class="${c}" cx="${x}" cy="${y}" r="${r}"/>`;
+const many=(n,f)=>[...Array(n)].map((_,i)=>f(i)).join('');
+// each game is a line of text on top, and the shape of its system underneath
+const STUDIO=[
+ ['Monorip','A pack ripping roguelike where you beat rivals on your way to the best collection','Q1 2027',many(6,i=>`<rect class="${i<3?'f':''}" x="${6+i*41}" y="${46-i*8}" width="15" height="21" rx="3"/>`+(i<5?`<path d="M${21+i*41} ${56-i*8}H${34+i*41}V${50-i*8}H${47+i*41}"/>`:''))+dot(218.5,16.5,5,'h')],
+ ['Project Honeybay','A cozy MMO about crafting and building, where you build card decks as well as furniture','Q3 2027','<path d="M22 35H86M86 35C110 35 105 15 132 15H176M86 35C110 35 105 55 132 55H176"/>'+dot(14,35,8,'f')+dot(86,35,6,'h')+box(176,7,16)+many(3,i=>`<rect x="${176+i*9}" y="45" width="15" height="21" rx="3" style="fill:var(--lilac)"/>`)]];
+const WORK=[
+ ['InvincibleVS','Senior Systems Designer for new game modes and the first-time user experience',2026,'<path d="M8 35H130M130 35C150 35 145 12 170 12H214M130 35H214M130 35C150 35 145 58 170 58H214"/>'+many(4,i=>dot(8+i*30,35,5,'f'))+box(214,4,16)+box(214,27,16)+box(214,50,16)+dot(130,35,6,'h')],
+ ['2XKO','Senior Game Designer and Product Owner for retention, engagement and monetization',2022,`<path d="M10 20H240M10 50H240" />`+many(8,i=>box(4+i*31,12,16,i<4?'f':'')+(i%2?box(4+i*31,42,16,i<4?'f':''):''))+dot(105,35,6,'h'),'2xko'],
+ ['WWE 2K22','Lead Designer and Product Owner for the return of MyGM mode',2020,`<path d="M35 35C70-5 95-5 125 35S180 75 215 35M35 35C70 75 95 75 125 35S180-5 215 35"/>`+dot(35,35,8,'f')+dot(125,35,8,'f')+dot(215,35,8,'f')+dot(80,5,5,'h'),'wwe-2k22'],
+ ['Deer Hunter','Lead Designer, creating the first concepts of a modern Deer Hunter mobile game',2018,'<path d="M4 64H44V52H84V41H124V29H164V17H204V6H246"/>'+many(5,i=>`<path d="M${44+i*40} ${52-i*11.5}V66" stroke-dasharray="3 4"/>`)+dot(144,29,6,'h')],
+ ['Marvel Avengers Academy','Led the design side of the LiveOps team, releasing LiveOps events and working with brand managers',2017,many(4,i=>`<path d="M${8+i*60} 56A25 25 0 0 1 ${58+i*60} 56"/>`+dot(8+i*60,56,4,'f'))+dot(248,56,4,'f')+dot(153,31,6,'h')],
+ ['Futurama: Worlds of Tomorrow','Led the redesign from a casual builder to a mid\u2011core mobile RPG centered on combat, stats and character collection',2016,'<path d="M125 8L60 60H190Z"/>'+dot(125,9,8,'f')+dot(60,60,8,'f')+dot(190,60,8,'f')+dot(125,60,6,'h')],
+ ['Family Guy: The Quest for Stuff','Lead Event Designer, leading a team of content designers in developing engaging systems in a fast\u2011paced environment',2015,many(17,i=>`<path d="M${5+i*15} 64V${i%4?44:10}"/>`)+dot(125,10,6,'h')]];
+
+const rows=(list,sys)=>list.map(w=>`<article class="item"><h3>${w[0]}</h3><p class="soft">${w[1]}${w[4]?`<br><a class="more" href="#${w[4]}" ${sys?'tabindex="-1"':''}>Read the Case Study</a>`:''}</p>${sys?`<svg viewBox="0 0 250 70">${w[3]}</svg>`:`<span class="soft">${w[2]}</span>`}</article>`).join('');
+const CUP='<path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H3.5a3.5 3.5 0 0 0 3.7 4M17 6h3.5a3.5 3.5 0 0 1-3.7 4M12 15v5M8 20h8"/>';
+const bar=t=>`<nav><a href="#top" ${t}>Chris Misenas</a><span><button class="trophy" type="button" aria-haspopup="dialog" ${t}><svg viewBox="0 0 24 24" aria-hidden="true">${CUP}</svg><b>Achievements</b></button><a href="#studio" ${t}>Studio</a><a href="#work" ${t}>Work</a><a href="#contact" ${t}>Contact</a></span></nav>`;
+const T=sys=>{const t=sys?'tabindex="-1"':'';return {
+hero:`<div class="wrap">${bar(t)}
+<h1>I design systems and screens.</h1><p class="lead">I'm a designer and product owner with 10+ years of experience working on player-focused systems, economies, live ops and user experiences.</p>
+<div class="inst">${sys?'<svg class="wire"></svg>':''}
+<section class="zone"><p>${sys?'Source':'Earn'}<b class="gain"></b></p><button class="mute" type="button" aria-label="Sound effects" ${t}><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5V5.5L7.5 9.5z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button><div><button class="knob" type="button" ${t}>Press</button></div></section>
+<section class="zone"><p>${sys?'Pool':'Balance'}<b class="lvl"></b></p><div><span class="num" role="img"></span><span class="bar"><i></i></span><span class="soft next"></span></div></section>
+<section class="zone"><p>${sys?'Sink':'Spend'}</p><div><button class="up" type="button" ${t}><span>Upgrade</span><span class="cost"></span></button>
+<div class="pace"><label><span>Cost Curve</span><span class="g"></span></label><ul aria-hidden="true"></ul><input type="range" min="1.2" max="2.1" step="0.05" aria-label="Cost Curve" ${t}><em></em></div></div></section></div></div>`,
+studio:`<div class="wrap studio"><div class="head"><h2>Monotoy Studio</h2><span class="soft">Est. 2024</span></div><p class="lead">An indie studio making original games and consulting with other teams on design best practices, workflows, mentoring and user experience.</p>${rows(STUDIO,sys)}</div>`,
+work:`<div class="wrap work"><h2>Work</h2>${rows(WORK,sys)}<p class="soft note"><span>I've also had the opportunity to contribute to and consult on a lot of amazing games throughout my career. If you'd like to chat more about some of those, or the games I've worked on or have in development, then <a href="#contact" ${sys?'tabindex="-1"':''}>let's talk</a>.</span></p></div>`,
+end:`<div class="wrap end"><h2>Let's talk.</h2><div><p class="soft">Get in touch about a role, a project or consulting for your studio.</p><p class="links"><a href="mailto:christopher.misenas@gmail.com" ${t}>christopher.misenas@gmail.com</a><a href="https://www.linkedin.com/in/chris-misenas/" target="_blank" rel="noopener" ${t}>LinkedIn</a><button class="cv" type="button" aria-haspopup="dialog" ${t}>Resume</button></p></div></div>`}};
+const A=T(0),B=T(1);
+$('#page').innerHTML=[['hero','top'],['studio','studio'],['work','work'],['end','contact']].map(([k,id])=>`<section class="two" id="${id}"><div class="ui">${A[k]}</div><div class="sys" aria-hidden="true">${B[k]}</div></section>`).join('');
+
+/* case study: WWE 2K22. Dashed notes mark what only Chris can write */
+const gap=q=>`<p class="gap"><b>To add:</b> ${q}</p>`;
+const slot=(x,y,w,h,a,b,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10"/><text x="${x+18}" y="${y+46}">${a}</text><text class="s" x="${x+18}" y="${y+86}">${b}</text><path class="dash" d="M${x} ${y+h-58}H${x+w}"/><text class="s" x="${x+18}" y="${y+h-19}">${c}</text>`;
+const node=(x,y,a,b)=>`<rect x="${x}" y="${y}" width="330" height="116" rx="14"/><text x="${x+24}" y="${y+50}">${a}</text><text class="s" x="${x+24}" y="${y+88}">${b}</text>`;
+const BOOKING=`<svg viewBox="0 0 1848 1067" preserveAspectRatio="xMinYMid slice" role="presentation"><text x="66" y="120">Five Slots, One Show</text>${slot(66,175,393,228,'Match','Two stars, one type','Costly type: $5,000')}${slot(467,175,254,228,'Promo','One star','Flat: $1,000')}${slot(66,412,393,228,'Match','Two stars, one type','Plain type: free')}${slot(467,412,254,228,'Promo','One star','Flat: $1,000')}${slot(66,649,655,230,'Main Event','The biggest slot on the card','Plain type: free')}
+<path d="M721 527H850M1180 303H1350M1515 361V469M1350 527H1180M1015 469V361"/>${node(850,245,'Budget','What it costs')}${node(1350,245,'The Show','How well it lands')}${node(1350,469,'Stamina','Who gets tired')}${node(850,469,'Morale','Who feels left out')}<circle class="hot" cx="721" cy="527" r="11" stroke="none"/><text class="s" x="850" y="670">Every slot pulls on all four, every week</text></svg>`;
+const LINEUP=`<svg viewBox="0 0 968 544" preserveAspectRatio="xMidYMid slice">${many(8,i=>`<rect x="${26+i%4*112}" y="${i<4?121:320}" width="104" height="144" rx="6"/>`)}<text x="26" y="104">The Team You Collected</text><rect x="487" y="80" width="228" height="198" rx="8"/><text x="506" y="120">Card Slots</text><rect x="487" y="380" width="228" height="96" rx="8"/><text x="506" y="435">Uses Left</text><rect x="733" y="80" width="210" height="396" rx="8"/><text x="752" y="120">Attributes</text></svg>`;
+const STARS=[['The Champ',90,3000],['The Veteran',75,2000],['The Rookie',60,1200]],WEEKS=8,D={tire:25,rest:40,up:5,down:12},money=n=>(n<0?'\u2212$':'$')+Math.abs(n).toLocaleString('en-US');
+const mygm=sys=>{const t=sys?'tabindex="-1"':'';return[
+`<div class="wrap open">${bar(t)}<a class="back" href="#work" ${t}>Back to Work</a><h1>Bringing MyGM Back</h1><p class="lead">In MyGM, you run a wrestling franchise and begin its rise to glory. I led its return in WWE 2K22, from initial concepts to launch.</p>
+<dl class="facts"><div><dt>Role</dt><dd>Lead Designer and Product Owner</dd></div><div><dt>Studio</dt><dd>Visual Concepts</dd></div><div><dt>When</dt><dd>2020 to 2022</dd></div><div><dt>Platforms</dt><dd>PC and console</dd></div></dl>
+<div class="shot">${sys?BOOKING:'<img src="img/mygm-booking.jpg" alt="The MyGM booking screen: an opener, a mid card match, two promos and a main event, each with its cost">'}</div></div>`,
+`<div class="wrap cs split"><h2>The Problem</h2><div><p>MyGM was a fan favorite that players requested year after year. We wanted to finally bring it back, and to do it justice.</p><p>We did a lot of user experience research to understand what players were looking for. We also wanted to modernize the mode, with depth to match the resources we put into it.</p></div></div>`,
+`<div class="wrap cs"><h2>What I Designed</h2><ul class="parts"><li><h3>The Draft and Free Agents</h3><p class="soft">You pick your own roster, so every show after that is built from choices you made. You keep filling it out with free agents, using whatever budget you have left.</p></li><li><h3>The Show</h3><p class="soft">A successful show depends on its order. You need to understand the hierarchy of matches, and when to send promos out.</p></li><li><h3>The Budget</h3><p class="soft">Money is limited, so a bigger match has to be worth its price. You also choose where the rest goes: better stadiums, more match slots or better superstars.</p></li><li><h3>Morale and Stamina</h3><p class="soft">Stars get tired and unhappy, so you can't lean on the same few people every week.</p></li><li><h3>Handling Superstar Personalities</h3><p class="soft">Superstars have their own agendas and goals. Your job is to balance those with the needs of the show.</p></li><li><h3>Franchise Success</h3><p class="soft">You complete the commissioner's goals and requirements to make your franchise the industry leader, while constantly competing with the other brands for supremacy.</p></li><li><h3>Rogue-Lite Features</h3><p class="soft">Each general manager has different starting abilities, and each franchise has its own stats and abilities. Both come with their own power cards. Things also happen during a season that change how you play for the rest of it. We drafted many more features to make the mode even more replayable.</p></li><li><h3>Customization</h3><p class="soft">You can create your own franchise, with its own name and logo, and choose how long a season lasts. You can also play the matches yourself, or step in as the GM and interfere with referees and opponents to influence rivalries.</p></li></ul></div>`,
+`<div class="wrap cs"><h2>Try the Trade-Off</h2><p class="lead">Pick two stars for each show and finish eight weeks with as much money as you can.</p><div class="booth"><div><div class="stars">${STARS.map((x,i)=>`<button class="star" type="button" data-i="${i}" aria-pressed="false" ${t}><b>${x[0]}</b><small>${sys?`Draw ${x[1]}, costs ${money(x[2])}`:`${money(x[2])} a show`}</small><span class="met sta"><span>Stamina</span><span></span><i></i></span><span class="met mor"><span>Morale</span><span></span><i></i></span><small class="rule">${sys?`Booked: \u2212${D.tire} stamina, +${D.up} morale<br>Rested: +${D.rest}, \u2212${D.down}`:''}</small></button>`).join('')}</div><button class="up run" type="button" ${t}></button></div>
+<div><p class="wk"></p><p class="cash"></p><p class="said" ${sys?'':'role="status"'}></p><ul class="shows">${many(WEEKS,i=>`<li><button type="button" data-w="${i}" ${t}><i></i></button></li>`)}</ul><p class="took"></p></div></div><p class="soft model">A simplified model built for this page. The stars and numbers aren't from the game.</p></div>`,
+`<div class="wrap cs split"><h2>How It Turned Out</h2><div><p>MyGM succeeded at what it set out to do. As a first iteration, it was more bare-bones than we'd wanted, but we delivered something we were proud of.</p><blockquote><p>“…the best new addition is definitely the MyGM mode…”</p><p>“…a very niche, but nonetheless well put together management sim…”</p><footer><a href="https://www.ign.com/articles/wwe-2k22-review" target="_blank" rel="noopener" ${t}>IGN's WWE 2K22 Review</a></footer></blockquote><p>If I'd stayed on the project year to year, I would have loved to add features that bolster the mode and make it more replayable.</p></div></div>`,
+`<div class="wrap cs split"><div><h2>Also on WWE 2K22</h2><p>I was part of the design team behind MyFaction, the series' first card collecting mode, which built on what worked in NBA 2K's MyTeam.</p></div><div class="pic">${sys?LINEUP:'<img src="img/myfaction-lineup.jpg" alt="The MyFaction line-up screen: eight wrestler cards, card slots, contracts and attributes" loading="lazy">'}</div></div>`,
+`<div class="wrap end"><h2>Want the longer version?</h2><div><p class="soft">I'm happy to walk through the design in more detail.</p><p class="links"><a href="#contact" ${t}>Let's talk</a><a href="#2xko" ${t}>Next: 2XKO</a><a href="#work" ${t}>Back to Work</a></p></div></div>`]};
+/* case study: 2XKO */
+const quest=(y,a,b,c)=>`<rect x="98" y="${y}" width="472" height="88" rx="8"/><text x="114" y="${y+34}">${a}</text><text class="s" x="114" y="${y+64}">${b}</text><path class="dash" d="M470 ${y}v88"/><text class="s" x="482" y="${y+50}">${c}</text>`,prize=(x,y,a,b)=>`<rect x="${x}" y="${y}" width="228" height="146" rx="8"/><text x="${x+16}" y="${y+36}">${a}</text><text class="s" x="${x+16}" y="${y+66}">${b}</text>`;
+const MASTERY=`<svg class="m" viewBox="0 0 1200 675" preserveAspectRatio="xMinYMid slice"><text x="42" y="66">One Champion, One Track</text><rect x="98" y="97" width="231" height="72" rx="8"/><text x="114" y="128">Level</text><text class="s" x="114" y="154">Long-term goal</text><rect x="339" y="97" width="231" height="72" rx="8"/><text x="355" y="128">Season</text><text class="s" x="355" y="154">Short-term goals</text><text class="s" x="98" y="214">Deadline: A Reason to Play Today</text>
+${quest(249,'Use One Move','Teaches the character','96 / 150')}${quest(364,'Use Another Move','Widens how you play','54 / 200')}${quest(480,'Win Games','Puts it together','1 / 20')}<path d="M570 408H600V350H632"/><circle class="hot" cx="570" cy="408" r="8" stroke="none"/><text x="632" y="262">Tier 1 Pays Out, Tier 2 Is in Sight</text>${prize(632,280,'Avatar Item','For the social hub')}${prize(869,280,'Player Title','For your profile')}${prize(632,434,'Sticker','For chatting')}${prize(869,434,'Sticker','For chatting')}</svg>`;
+const task=(y,a,b,k)=>`<path d="M783 ${y}H1236"/><text class="s" x="799" y="${y+24}">${a}</text><text class="s" x="1220" y="${y+24}" text-anchor="end">${b}</text><rect x="799" y="${y+34}" width="421" height="10" rx="5"/><rect class="full" x="799" y="${y+34}" width="${421*k}" height="10" rx="5"/>`,step=(x,y,a,b)=>`<rect x="${x}" y="${y}" width="270" height="88" rx="10"/><text x="${x+18}" y="${y+36}">${a}</text><text class="s" x="${x+18}" y="${y+65}">${b}</text>`;
+const MISSIONS=`<svg viewBox="0 0 1280 720" preserveAspectRatio="xMaxYMid slice"><rect x="783" y="163" width="453" height="224" rx="10"/><text x="799" y="194">Daily: A Reason for Tonight</text>${task(209,'Recover Health','389 / 2,000',.19)}${task(270,'Land Specials','23 / 30',.77)}${task(331,'Land Supers','Done',1)}
+<rect x="783" y="400" width="453" height="224" rx="10"/><text x="799" y="431">Weekly: Room to Miss a Day</text>${task(446,'Land Supers','12 / 30',.4)}${task(507,'Land Supers','12 / 30',.4)}${task(569,'Deal Damage','15,442 / 50,000',.31)}
+${step(60,350,'Play a Match','One super counts for both')}${step(420,231,'Short Track','250 credits per mission')}${step(420,468,'Long Track','750 credits per mission')}<path d="M330 394H375M375 275V512M375 275H420M375 512H420M690 275H783M690 512H783"/><circle cx="375" cy="394" r="8" style="fill:var(--hot);stroke:none"/></svg>`;
+const FLOW=(from,c,to)=>{const row=(l,x,w)=>l.map((n,i)=>[n,x,w,77+(i-(l.length-1)/2)*52]),A=row(from,2,138),B=row(to,336,122),box=([n,x,w,y])=>`<rect x="${x}" y="${y-21}" width="${w}" height="42" rx="9"/><text x="${x+w/2}" y="${y+6}">${n}</text>`;return`<svg viewBox="0 0 460 154">${[...A,...B].map(box).join('')}<path d="${A.map(a=>`M140 ${a[3]}H158V77H176`).join('')}${B.map(b=>`M302 77H319V${b[3]}H336`).join('')}"/><rect class="full" x="176" y="48" width="126" height="58" rx="9"/><text class="inv" x="239" y="83">${c}</text><circle cx="158" cy="77" r="6"/></svg>`};
+const FOLK=[['Plays Every Day',10],['Plays Most Weekends',4],['Plays Now and Then',1.5]],LEVELS=40,SEASON=10;
+const twoxko=sys=>{const t=sys?'tabindex="-1"':'';return[
+`<div class="wrap open">${bar(t)}<a class="back" href="#work" ${t}>Back to Work</a><h1>A Reason to Come Back to 2XKO</h1><p class="lead">2XKO is Riot's free-to-play fighting game. I led the pod for retention, engagement and monetization, which covers the systems around the fight.</p>
+<dl class="facts"><div><dt>Role</dt><dd>Senior Game Designer and Product Owner</dd></div><div><dt>Studio</dt><dd>Riot Games</dd></div><div><dt>When</dt><dd>2022 to 2026</dd></div><div><dt>Platforms</dt><dd>PC and console</dd></div></dl>
+<div class="shot" style="--r:1200/675;--rp:584/675">${sys?MASTERY:'<img src="img/2xko-mastery.jpg" alt="The Champion Mastery screen for Ahri: mastery level, three challenges with progress, and a tier of rewards">'}</div></div>`,
+`<div class="wrap cs split"><h2>The Problem</h2><div><p>We were making something the fighting game community (FGC) had never experienced: a free-to-play, AAA, online multiplayer fighting game. My job was to build systems tailored to those players.</p><p>Players who were not amazing at fighting games needed systems to help them get better, and a compelling reason to come back every day.</p><p>Our toughest obstacle was the genre's difficulty. Tag fighters are hard, so we didn't have long to entice players into the more competitive modes.</p></div></div>`,
+`<div class="wrap cs"><h2>What I Worked On</h2><ul class="parts"><li><h3>Battle Pass</h3><p class="soft">A season of rewards to work toward, with a free lane for everyone. I tuned it for short daily sessions, so it would feel more rewarding, more quickly, than in other games.</p></li><li><h3>Missions and Leveling</h3><p class="soft">Clear goals for tonight that add up to something over the season.</p></li><li><h3>Champion Mastery</h3><p class="soft">A way to show how deep you've gone with one champion, with encouragement to try others. It also helps newer players see what makes a champion tick.</p></li><li><h3>Ranked and Leaderboards</h3><p class="soft">I developed the whole ranked system with a social lobby in mind. The compromise was between a fast, constant grind and a slower pace that lets you enjoy the social space.</p></li><li><h3>The Economy</h3><p class="soft">Crafted so players who are new to free-to-play can step in without feeling overwhelmed.</p></li><li><h3>Monetization and Cosmetics</h3><p class="soft">Early strategy and concepts, weighing player value against revenue goals.</p></li></ul></div>`,
+`<div class="wrap cs"><h2>Goals That Teach</h2><p class="lead">Every goal had a job beyond keeping people busy. Each set was built to teach you something.</p><div class="parts pair"><div><h3>Daily and Weekly Missions</h3><p>These teach you how to play a fighting game. The goals work with any character and point you at the basics. They were also crafted to discourage degenerate gameplay.</p><ul class="eg"><li>Land a special 30 times</li><li>Land a super 5 times</li><li>Recover 2,000 health</li></ul></div><div><h3>Champion Mastery</h3><p>This teaches you how to play your character. The goals are built around their moves and playstyle, so you have a starting point for how to operate in a match. Quick rewards also encourage you to try new champions. These are Ahri's:</p><ul class="eg"><li>Hit with Foxfire 150 times</li><li>Hit with Spirit Rush 200 times</li><li>Win 20 games as Ahri</li></ul></div></div>
+<div class="wide">${sys?MISSIONS:'<img src="img/2xko-missions.jpg" alt="The Progression screen, with three daily and three weekly missions, their progress, rewards and time left" loading="lazy">'}</div></div>`,
+`<div class="wrap cs"><h2>Two Currencies</h2><p class="lead">Both unlock champions. Most importantly, credits let you do it without spending real money.</p><div class="parts pair purse"><div><div class="coin">${sys?FLOW(['Buy It'],'KO Points',['Champions','Cosmetics','Battle Pass']):'<img src="img/2xko-ko.png" alt="KO Points counter from the game, reading 1,500">'}</div><h3>Premium Currency: KO Points</h3><p>Bought with real money, and spent on champions, skins, finishers, avatar items and the battle pass.</p></div><div><div class="coin">${sys?FLOW(['Every Match','Missions'],'Credits',['Champions','Cosmetics']):'<img src="img/2xko-credits.png" alt="Credits counter from the game, reading 3,795">'}</div><h3>Soft Currency: Credits</h3><p>You get these from every match and from missions. Just playing the game moves you toward champions to unlock and cosmetics that feel like you.</p></div></div></div>`,
+`<div class="wrap cs"><h2>Tune a Season</h2><p class="lead">Set up a ten-week battle pass that works for all three players. Nobody should finish too early or run out of time.</p><div class="booth"><div><ul class="folk">${FOLK.map(f=>`<li><b>${f[0]}</b><span class="end2"></span><span class="track" aria-hidden="true"></span><small>${sys?`${f[1]} hours \u00d7 100 XP, plus ${f[1]>=3?'every mission':'half the missions'}`:`About ${f[1]} hours a week`}</small></li>`).join('')}</ul></div>
+<div class="dial"><div><label><span>XP per Level</span><span class="lx"></span></label><input class="ix" type="range" min="100" max="600" step="25" aria-label="XP per level" ${t}></div><div><label><span>Weekly Mission XP</span><span class="lm"></span></label><input class="im" type="range" min="0" max="2000" step="100" aria-label="Weekly mission XP" ${t}></div><p class="verdict" ${sys?'':'role="status"'}></p></div></div><p class="soft model">A simplified model built for this page.</p></div>`,
+`<div class="wrap cs split"><h2>How It Turned Out</h2><div><p>The progression systems gave players a way to enjoy 2XKO that was less demanding than the core fight, and still helped them get better at it.</p><p>The modes built to retain our most engaged players did their job. The players who stuck with the game showed us they loved ranked, leaderboards and champion mastery.</p></div></div>`,
+`<div class="wrap cs split"><h2>Beyond the Game</h2><div><p>As product owner, I helped a talented team through a very demanding development cycle. I was the liaison between other leads, directors and senior leadership, setting roadmaps and scoping features with my delivery lead.</p><p>I also worked with many different disciplines, and with partners inside and outside Riot, to bring the game together.</p></div></div>`,
+`<div class="wrap end"><h2>Want the longer version?</h2><div><p class="soft">I'm happy to walk through the design in more detail.</p><p class="links"><a href="#contact" ${t}>Let's talk</a><a href="#wwe-2k22" ${t}>Next: WWE 2K22</a><a href="#work" ${t}>Back to Work</a></p></div></div>`]};
+const STORIES={'wwe-2k22':['WWE 2K22 Case Study',mygm],'2xko':['2XKO Case Study',twoxko]};
+$('#story').innerHTML=Object.entries(STORIES).map(([id,[,f]])=>{const a=f(0),b=f(1);return`<div class="tale" id="${id}" hidden>${a.map((x,i)=>`<section class="two"><div class="ui">${x}</div><div class="sys" aria-hidden="true">${b[i]}</div></section>`).join('')}</div>`}).join('');
+
+/* one state, two drawings */
+const st={bal:26,lv:2,g:1.45}, cost=l=>Math.round(20*st.g**l), gain=l=>Math.round(2*1.35**l), presses=l=>cost(l)/gain(l);
+const put=(q,v)=>$$(q).forEach(e=>e.textContent=v);
+// a changed value slides up and out while the new one pops into its place
+function flip(q,pre,v,post){$$(q).forEach(e=>{const o=e.dataset.v;if(o===String(v))return;e.dataset.v=v;const go=o&&!calm;
+  e.innerHTML=`${pre}<span class="flip">${go?`<i aria-hidden="true">${o}</i>`:''}<span${go?' class="in"':''}>${v}</span></span>${post}`})}
+// the balance counts to its new value instead of jumping there
+let shown=st.bal,rolling=0;
+function count(){const v=Math.round(shown),c=cost(st.lv);put('.num',v);$$('.bar').forEach(b=>b.firstChild.style.width=Math.min(100,shown/c*100)+'%');
+  if(digits!==(digits=String(v).length)){fit();plot()}}
+function roll(ms){cancelAnimationFrame(rolling);const a=shown,b=st.bal,t0=performance.now();if(calm){shown=b;return count()}
+  const f=t=>{const k=clamp((t-t0)/ms,0,1);shown=k<1?a+(b-a)*(1-(1-k)**2):b;count();if(k<1)rolling=requestAnimationFrame(f)};rolling=requestAnimationFrame(f)}
+function draw(){
+  const c=cost(st.lv),can=st.bal>=c,left=Math.ceil((c-st.bal)/gain(st.lv)),from=Math.max(0,st.lv-2),run=[...Array(7)].map((_,i)=>presses(from+i)),top=Math.max(...run,16);
+  flip('.gain','+',gain(st.lv),' XP');flip('.lvl','LVL ',st.lv,'');$$('.num').forEach(n=>n.setAttribute('aria-label',st.bal));put('.cost',c);put('.g','\u00d7'+st.g.toFixed(2)+' per level');
+  put('.next',can?'Ready to Upgrade':left+(left===1?' More Press':' More Presses'));
+  $$('.next').forEach(e=>e.classList.toggle('ready',can));$$('#page .up').forEach(b=>{b.classList.toggle('can',can);b.setAttribute('aria-disabled',!can)});
+  $$('.pace ul').forEach(u=>{if(!u.children.length)u.innerHTML='<li></li>'.repeat(7);[...u.children].forEach((li,i)=>{li.style.setProperty('--h',Math.max(5,run[i]/top*100)+'%');li.classList.toggle('now',from+i===st.lv)})});
+  const stall=run.findIndex(v=>v>30);
+  put('.pace em',stall>=0?`Too steep: Level ${from+stall} takes ${Math.round(run[stall])} presses, and most people will quit`:run[6]<9?'Too gentle: Upgrades come so fast that they stop mattering':'Good pacing: Each level asks a little more than the last');
+  count();
+  $$('.pace input').forEach(r=>{if(+r.value!==st.g)r.value=st.g});
+}
+/* wiring, measured from the real controls */
+const wire=$('.wire');let paths={},digits=0;
+// shrink the balance only as much as its cell needs, at whatever size the screen is
+function fit(){const n=$('.ui .num');if(!n.offsetParent)return;const root=document.documentElement;root.style.setProperty('--k',1);const g=document.createRange();g.selectNodeContents(n);const w=g.getBoundingClientRect().width;
+  root.style.setProperty('--k',Math.min(1,(n.parentNode.clientWidth-32)/w))}
+function plot(){if(!wire.getBoundingClientRect().width)return;
+  const o=wire.getBoundingClientRect(),r=q=>{const b=$('.sys '+q).getBoundingClientRect();return{l:b.left-o.left,r:b.right-o.left,t:b.top-o.top,b:b.bottom-o.top,x:(b.left+b.right)/2-o.left,y:(b.top+b.bottom)/2-o.top}};
+  const k=r('.knob'),n=r('.num'),u=r('.up'),W=o.width,H=o.height,tall=innerWidth<=860;
+  const mid=(n.r+u.l)/2, a=tall?`M${k.x} ${k.b+12}V${n.t}`:`M${k.r+12} ${k.y}H${(k.r+n.l)/2+6}V${n.y}H${n.l}`,
+   b=tall?`M${n.r} ${n.y}H${W-9}V${u.y}H${u.r}`:`M${n.r} ${n.y}H${mid}V${u.y}H${u.l}`,
+   c=tall?`M${u.l} ${u.y}H8V${k.y}H${k.l-12}`:`M${u.x} ${u.t}V-26H${k.x+62}V${k.y-Math.sqrt(94**2-62**2)}`;
+  wire.innerHTML=`<path id="wa" d="${a}"/><path id="wb" d="${b}"/><path id="wc" stroke-dasharray="6 5" d="${c}"/><text x="${tall?16:(k.x+62+u.x)/2}" y="${tall?(k.y+n.y)/2:-21}" ${tall?'':'text-anchor="middle"'}>${tall?'Raises XP gain':'Each upgrade raises XP gain'}</text>`;
+  paths={a:$('#wa'),b:$('#wb'),c:$('#wc')};
+}
+function pulse(id,then){
+  if(calm)return then?.();const p=paths[id],L=p.getTotalLength(),d=document.createElementNS('http://www.w3.org/2000/svg','circle'),t0=performance.now(),ms=clamp(L*1.1,260,620);d.setAttribute('r',7);wire.append(d);
+  const f=t=>{const k=Math.min(1,(t-t0)/ms),q=p.getPointAtLength(L*k*(2-k));d.setAttribute('cx',q.x);d.setAttribute('cy',q.y);k<1&&d.isConnected?requestAnimationFrame(f):(d.remove(),then?.())};requestAnimationFrame(f)}
+/* sound, made in code: a soft thock, a note that climbs toward the next upgrade, and a rising chord */
+let ac,out,hiss,air,hall,sound=true;try{sound=localStorage.getItem('sound')!=='off'}catch{}
+function ears(){
+  if(!sound)return false;
+  if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;ac=new C();out=ac.createGain();out.gain.value=.24;const c=ac.createDynamicsCompressor();out.connect(c);c.connect(ac.destination);
+    hiss=ac.createBuffer(1,ac.sampleRate*.06,ac.sampleRate);const d=hiss.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**3;
+    // a long breath of noise for whooshes, and a small made-up room so the big moments ring out
+    air=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const n=air.getChannelData(0);for(let i=0;i<n.length;i++)n[i]=Math.random()*2-1;
+    const room=ac.createBuffer(2,ac.sampleRate*1.7,ac.sampleRate);for(const ch of[0,1]){const q=room.getChannelData(ch);for(let i=0;i<q.length;i++)q[i]=(Math.random()*2-1)*(1-i/q.length)**3.2}
+    hall=ac.createConvolver();hall.buffer=room;const wet=ac.createGain();wet.gain.value=.5;hall.connect(wet).connect(out)}
+  if(ac.state!=='running')ac.resume();return true}
+function tone(f,at,len,vol,type='sine',to=f){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type=type;o.frequency.setValueAtTime(f,t);if(to!==f)o.frequency.exponentialRampToValueAtTime(to,t+len);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0008,t+len);o.connect(g).connect(out);o.start(t);o.stop(t+len+.02)}
+function tick(f,vol){const n=ac.createBufferSource(),b=ac.createBiquadFilter(),g=ac.createGain();n.buffer=hiss;b.type='bandpass';b.frequency.value=f;b.Q.value=.9;g.gain.value=vol;n.connect(b).connect(g).connect(out);n.start()}
+const SCALE=[0,2,4,7,9,12,14,16,19],note=n=>330*2**(n/12);
+const play={down(){if(ears()){tone(150,0,.12,.5,'sine',75);tick(700,.22)}},
+ earn(k){if(ears()){const n=note(SCALE[Math.round(clamp(k,0,1)*8)]);tone(n,0,.26,.24);tone(n*2,0,.12,.04);if(k>=1)tone(n*1.5,.08,.36,.16)}},
+ level(l){if(ears()){tone(110,0,.26,.42,'sine',58);tick(700,.15);[0,4,7,12,16].forEach((n,i)=>{const f=note(n+l%6*2);tone(f,i*.07,i===4?.9:.42,.2);tone(f*2,i*.07,.22,.035)})}}};
+const may=()=>(ac?.state==='running'||navigator.userActivation?.hasBeenActive)&&ears(); // browsers stay silent until the first click, tap or key
+function ring(f,at,len,vol){const t=ac.currentTime+at;[[1,1,1],[2,.32,.55],[3.01,.14,.3],[5.4,.05,.12]].forEach(([m,v,l])=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f*m;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*v,t+.006);g.gain.exponentialRampToValueAtTime(.0005,t+len*l);o.connect(g);g.connect(out);g.connect(hall);o.start(t);o.stop(t+len*l+.02)})}
+function chord(ns,at,len,vol){const t=ac.currentTime+at,lp=ac.createBiquadFilter(),g=ac.createGain();lp.type='lowpass';lp.frequency.setValueAtTime(500,t);lp.frequency.linearRampToValueAtTime(2600,t+.12);lp.frequency.exponentialRampToValueAtTime(420,t+len);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.03);g.gain.exponentialRampToValueAtTime(.0005,t+len);lp.connect(g);g.connect(out);g.connect(hall);ns.forEach(n=>[-5,5].forEach(c=>{const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=note(n-12);o.detune.value=c;o.connect(lp);o.start(t);o.stop(t+len+.02)}))}
+function whoosh(at,len,a,b,vol){const t=ac.currentTime+at,n=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();n.buffer=air;f.type='bandpass';f.Q.value=1.1;f.frequency.setValueAtTime(a,t);f.frequency.exponentialRampToValueAtTime(b,t+len);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+len*.7);g.gain.linearRampToValueAtTime(0,t+len);n.connect(f).connect(g);g.connect(out);g.connect(hall);n.start(t);n.stop(t+len+.02)}
+// timed to the toast: the badge pops, the bar whips open, the chord lands, and the shine twinkles past
+play.badge=gold=>{if(!may())return;tone(190,0,.2,.5,'sine',70);ring(note(7),.02,.5,.13);ring(note(12),.13,.6,.13);whoosh(.4,.32,500,4200,.3);tone(98,.64,.45,.5,'sine',55);
+  if(gold){chord([-4,0,3,8],.64,.5,.13);chord([-2,2,5,10],.88,.5,.13);tone(110,1.14,.7,.6,'sine',55);chord([0,4,7,12,16],1.14,2.6,.12);ring(note(24),1.14,1.6,.13);[24,28,31,36,40,43].forEach((n,i)=>ring(note(n),1.4+i*.07,.8,.05))}
+  else{chord([0,7,12,16],.64,1.5,.1);ring(note(19),.64,1.1,.13);[24,28,31,36].forEach((n,i)=>ring(note(n),1.02+i*.06,.6,.05))}};
+// the menu option: air rushing past, a heavy landing at .42s, then sparks
+play.land=()=>{if(!may())return;whoosh(0,.44,3200,260,.55);tone(900,0,.42,.05,'sine',180);tone(150,.42,.5,.55,'sine',42);tone(75,.42,.4,.15,'triangle',40);whoosh(.42,.16,1400,300,.4);chord([0,7,12],.46,1.3,.08);[12,19,24,28,31].forEach((n,i)=>ring(note(n),.56+i*.075,.9,.085))};
+// the resume: a rush of air as it unrolls and a small ring when it lands, then the same thing folding away
+play.unfold=()=>{if(!may())return;tone(150,0,.14,.35,'sine',80);whoosh(.3,.7,350,2600,.2);ring(note(12),.98,.6,.07);ring(note(19),1.05,.7,.06)};
+play.fold=()=>{if(!may())return;whoosh(0,.5,2600,320,.18);tone(190,.56,.14,.4,'sine',80)};
+play.tuck=()=>{if(!may())return;tone(240,0,.12,.4,'sine',110);ring(note(19),.03,.4,.09);ring(note(24),.1,.6,.09)};
+const showSound=()=>$$('.mute').forEach(b=>b.setAttribute('aria-pressed',sound));showSound();
+$$('.mute').forEach(b=>b.onclick=()=>{sound=!sound;try{localStorage.setItem('sound',sound?'on':'off')}catch{}showSound();if(sound)play.earn(.5)});
+
+const knobs=on=>$$('.knob').forEach(k=>k.classList.toggle('down',on));
+function press(e){if(!e.detail){play.down();knobs(true);setTimeout(knobs,130,false)}st.bal+=gain(st.lv);draw();roll(300);pulse('a');play.earn(st.bal/cost(st.lv))}
+function upgrade(){const c=cost(st.lv);if(st.bal<c)return;st.bal-=c;st.lv++;draw();roll(450);if(!calm)$$('.num').forEach(n=>n.closest('.zone').animate([{backgroundColor:n.closest('.ui')?'#b8a2ec3d':'#ffffff80'},{backgroundColor:'#b8a2ec00'}],{duration:900,easing:'ease-out'}));play.level(st.lv);win('upgrade',900);pulse('b',()=>pulse('c'))}
+$$('.knob').forEach(k=>{k.onclick=press;k.onpointerdown=e=>{if(e.button)return;play.down();knobs(true)};k.onpointerup=k.onpointercancel=k.onpointerleave=()=>knobs(false)});$$('#page .up').forEach(k=>k.onclick=upgrade);$$('.pace input').forEach(r=>r.oninput=()=>{st.g=+r.value;draw()});
+
+/* achievements: each one is earned once, remembered by the browser, and they queue if two land together */
+const WINS={
+ upgrade:['Level Up','You bought your first upgrade','<path d="M12 20V5M5 12l7-7 7 7"/>'],
+ system:['Under the Hood','You uncovered the whole system','<path d="M12 3l9 5-9 5-9-5zM3 12.5l9 5 9-5M3 17l9 5 9-5"/>'],
+ bottom:['End Credits','You made it to the bottom of the homepage','<path d="M6 21V4M6 4h12l-3 4.5 3 4.5H6"/>'],
+ balance:['Balance Patch','You found too gentle, too steep and just right','<path d="M6 4v5M6 13v7M12 4v9M12 17v3M18 4v2M18 10v10"/><circle cx="6" cy="11" r="2"/><circle cx="12" cy="15" r="2"/><circle cx="18" cy="8" r="2"/>'],
+ masher:['Button Masher','You pressed 10 times in 3 seconds','<path d="M13 3L5 13.5h6L10 21l9-11h-6.5z"/>'],
+ contact:['Player Two','You reached out to team up','<circle cx="8.5" cy="8" r="3.5"/><path d="M2.5 20a6 6 0 0 1 12 0M15.5 4.8a3.5 3.5 0 0 1 0 6.4M18 14.6a6 6 0 0 1 3.5 5.4"/>'],
+ combo:['Full Combo','You read the whole 2XKO case study','<path d="M3 5l6 7-6 7M9.500 5l6 7-6 7M16 5l6 7-6 7"/>'],
+ event:['Main Event','You read the whole WWE 2K22 case study','<path d="M12 3l2.700 5.800 6.300.8-4.600 4.300 1.200 6.300-5.600-3.100-5.600 3.100 1.200-6.300L3 9.600l6.300-.8z"/>'],
+ season:['On Pace','You turned two bars purple in Tune a Season','<path d="M3 4h18v4H3zM3 16h18v4H3zM3 12h11"/>'],
+ booked:['Show Runner','You ran all eight weeks in Try the Trade-Off','<path d="M4 6h16v14H4zM4 10.500h16M8 3v4M16 3v4M9 15l2.200 2.200L15.500 13"/>'],
+ resume:['Character Sheet','You opened my resume','<path d="M5 3h10l4 4v14H5zM14.500 3v4.500H19M8.500 12h7M8.500 16h7"/>'],
+ all:['100%','You unlocked the gold button',CUP]};
+let kept=[];try{kept=JSON.parse(localStorage.getItem('achievements'))||[]}catch{}
+const won=new Set(Object.keys(WINS).filter(k=>kept.includes?.(k))),line=[],toast=$('#toast');if(won.size<Object.keys(WINS).length)won.delete('all'); // new ones were added since
+let busy=false,leave;
+function win(id,wait=250){if(won.has(id))return;won.add(id);const n=won.size;try{localStorage.setItem('achievements',JSON.stringify([...won]))}catch{}setTimeout(()=>{line.push([id,n]);if(!busy)next()},wait);if(n===Object.keys(WINS).length-1)win('all',wait+50)}
+function next(){if(!line.length){busy=false;return}busy=true;
+  if(document.hidden)return document.addEventListener('visibilitychange',()=>setTimeout(next,500),{once:true}); // wait until they are back to see it
+  if($('#paper').open)return $('#paper').addEventListener('close',()=>setTimeout(next,350),{once:true}); // or until the resume is out of the way
+  const w=line.shift();toast.classList.toggle('gold',w[0]==='all');if(w[0]==='all')setTimeout(()=>seam.classList.add('gold','fresh'),700);const[a,b,icon]=WINS[w[0]];
+  toast.innerHTML=`<i class="hex" aria-hidden="true"><svg viewBox="0 0 24 24">${icon}</svg></i><div class="bar2"><div class="plate"><div><b>${a}</b><span>${b}</span></div><em aria-label="${w[1]} of ${Object.keys(WINS).length} achievements">${w[1]}/${Object.keys(WINS).length}</em></div></div>`;void toast.offsetWidth;
+  toast.classList.add('show');play.badge(w[0]==='all');leave=setTimeout(hide,5200)}
+function hide(){clearTimeout(leave);if(!toast.classList.contains('show'))return;toast.classList.remove('show');const first=!landed;if(first)land();else setTimeout(bump,420);setTimeout(next,first?2300:700)}
+toast.onclick=hide;
+/* the menu option: there from the start for anyone who has already earned one, otherwise it falls in once the first toast has left */
+let landed=won.size>0;const cups=$$('.trophy'),shelf=$('#case');if(landed)cups.forEach(c=>c.classList.add('in'));
+function burst(c,n,ms){if(calm)return;const b=document.createElement('span');b.className='sparks';b.innerHTML=many(n,i=>`<i style="--a:${i/n*360+i%2*9}deg;--r:${i%3*22+46}px;--t:${ms+i%4*18}ms"></i>`);c.append(b);setTimeout(()=>b.remove(),ms+900)}
+function bump(){const c=cups.filter(c=>c.classList.contains('in')&&c.getBoundingClientRect().height&&c.getBoundingClientRect().bottom>0);if(!c.length||shelf.open)return;c.forEach(c=>{c.classList.remove('drop','bump');void c.offsetWidth;c.classList.add('bump');burst(c,7,60)});play.tuck()}
+function land(){landed=true;const io=new IntersectionObserver(e=>{if(!e.some(x=>x.isIntersecting))return;io.disconnect();setTimeout(()=>{cups.forEach(c=>{c.classList.add('in','drop');burst(c,12,420)});play.land()},450)},{threshold:.9});$$('.ui nav').forEach(n=>io.observe(n))}
+cups.forEach(c=>c.onclick=()=>{const ids=Object.keys(WINS);$('p',shelf).innerHTML=`<b>${won.size}</b>/${ids.length}`;$('.meter',shelf).innerHTML=ids.map((_,i)=>`<i${i<won.size?' class="on"':''}></i>`).join('');$('.meter',shelf).classList.toggle('gold',won.has('all'));$('p',shelf).setAttribute('aria-label',`${won.size} of ${ids.length} unlocked`);
+  $('ul',shelf).innerHTML=ids.map((id,i)=>{const[a,b,icon]=WINS[id],got=won.has(id);return`<li class="${got?id==='all'?'gold':'':'locked'}" style="--i:${i}"><i class="hex" aria-hidden="true"><svg viewBox="0 0 24 24">${icon}</svg></i><div${got?'':' role="img" aria-label="Locked achievement"'}><b>${got?a:'???'}</b><span>${got?b:'?????????????'}</span></div></li>`}).join('');
+  shelf.showModal();$('ul',shelf).scrollTop=0;play.down()});
+// reset asks twice, then puts the whole page back to a first visit
+const wipe=$('.reset',shelf),calmWipe=()=>{wipe.classList.remove('sure');wipe.textContent='Reset Progress'};shelf.addEventListener('close',calmWipe);
+wipe.onclick=()=>{if(!wipe.classList.contains('sure')){wipe.classList.add('sure');wipe.textContent='Press Again to Reset';return}
+  try{localStorage.removeItem('achievements')}catch{}won.clear();tried.clear();taps.length=line.length=0;landed=false;cups.forEach(c=>c.classList.remove('in','drop','bump'));seam.classList.remove('gold','fresh');
+  cancelAnimationFrame(rolling);cancelAnimationFrame(anim);Object.assign(st,{bal:26,lv:2,g:1.45});shown=st.bal;draw();gm=fresh();pinned=aimed=null;paint();sn.x=250;sn.m=200;season();shut();set(1);scrollTo(0,0)};
+const shut=()=>{if(calm)return shelf.close();if(shelf.classList.contains('closing'))return;shelf.classList.add('closing');setTimeout(()=>{shelf.close();shelf.classList.remove('closing')},250)};
+$('.shut',shelf).onclick=shut;shelf.onclick=e=>{if(e.target===shelf)shut()};shelf.addEventListener('cancel',e=>{e.preventDefault();shut()});
+// the case study swaps in for the homepage, and Back returns to the same spot
+let reading='',homeY=null;
+function view(id,back){const on=!!STORIES[id];if(on&&!reading)homeY=scrollY;const was=reading;reading=on?id:'';$('#story').hidden=!on;$$('.tale').forEach(d=>d.hidden=d.id!==id);$('#page').hidden=$('#floor').hidden=on;document.title=on?STORIES[id][0]:'Chris Misenas | Designer and Product Owner';
+  if(on)scrollTo(0,0);else if(was){fit();plot();if(back&&homeY!==null)scrollTo(0,homeY);else id==='top'||!id?scrollTo(0,0):document.getElementById(id)?.scrollIntoView()}
+  const to=document.getElementById(id||'top');if(to&&(on||was)){to.tabIndex=-1;to.focus({preventScroll:true})}set(edge??pos)}
+// the sweep: a blueprint panel follows the orange line across, the page swaps underneath, and the line carries it off again
+const veil=$('#veil'),NAMES={work:'Work',studio:'Monotoy Studio',contact:"Let's Talk",top:'Chris Misenas'},LIST=many(5,i=>`<path d="M4 ${7+i*14}H${i%2?204:226}"/>`+(i<2?'':dot(240,7+i*14,3,i===2?'h':'f')));
+let trip=0,moves=[];const lift=()=>{trip++;moves.forEach(m=>m.cancel());moves=[];veil.classList.remove('on','in')},nap=ms=>new Promise(f=>setTimeout(f,ms));
+async function sweep(id){if(calm||!veil.animate)return view(id);
+  lift();const me=trip,on=!!STORIES[id],d=on?1:-1,name=on?STORIES[id][0].replace(' Case Study',''):NAMES[id]||'Work',p=$('p',veil),svg=$('svg',veil),board=$('.board',veil),edge=$('.edge',veil),inner=$('.board>div',veil);
+  p.textContent=p.dataset.t=name;p.classList.toggle('long',name.length>9);svg.innerHTML=on?WORK.find(w=>w[4]===id)[3]:LIST;svg.querySelectorAll('*').forEach(e=>e.setAttribute('pathLength',1));
+  const go=(el,frames,ms,ease='cubic-bezier(.72,0,.18,1)')=>moves.push(el.animate(frames,{duration:ms,easing:ease,fill:'both'})),right='inset(0 0 0 100%)',left='inset(0 100% 0 0)',line=d>0?['translateX(100vw)','translateX(0)']:['translateX(0)','translateX(100vw)'];
+  const IN=on?520:420,HOLD=on?260:120,OUT=on?620:520;
+  veil.classList.add('on');veil.offsetWidth;veil.classList.add('in');go(board,{clipPath:[d>0?right:left,'inset(0 0 0 0)']},IN);go(edge,{transform:line},IN);go(inner,{transform:[`translateX(${d*16}vw)`,'none']},IN+HOLD,'cubic-bezier(.2,.7,.2,1)');
+  await nap(IN+40);if(me!==trip)return;view(id);await nap(HOLD);if(me!==trip)return;
+  go(board,{clipPath:['inset(0 0 0 0)',d>0?left:right]},OUT);go(edge,{transform:line},OUT);go(inner,{transform:['none',`translateX(${-d*16}vw)`]},OUT);$$((on?`#${CSS.escape(id)}`:'#page')+' .wrap').forEach(e=>go(e,{transform:[`translateX(${d*9}vw)`,'none']},OUT+120,'cubic-bezier(.3,.6,.15,1)'));
+  await nap(OUT+140);if(me===trip)lift()}
+addEventListener('popstate',()=>{lift();const id=location.hash.slice(1);if((STORIES[id]?id:'')!==reading)view(id,true)});
+addEventListener('resize',()=>{if(reading)set(edge??pos)});
+
+/* the booking model: working someone tires them, resting them costs morale */
+const fresh=()=>({week:0,cash:10000,pick:[0,1],s:STARS.map(()=>({sta:100,mor:80})),log:[],net:[],say:'Everyone is fresh. Who goes on first?'});let gm=fresh();
+const draws=(x,i)=>STARS[i][1]*(.3+.7*x.sta/100)*(.6+.4*x.mor/100);
+function book(g){const score=g.pick.reduce((n,i)=>n+draws(g.s[i],i)/2,0),cost=g.pick.reduce((n,i)=>n+STARS[i][2],0),made=Math.round(score*.8)*100;g.cash+=made-cost;g.week++;g.log.push(score);g.net.push([made,cost]);
+  g.s.forEach((x,i)=>{const on=g.pick.includes(i);x.sta=clamp(x.sta+(on?-D.tire:D.rest),0,100);x.mor=clamp(x.mor+(on?D.up:-D.down),0,100)});return made-cost}
+const same=(()=>{const g=fresh();while(g.week<WEEKS)book(g);return g.cash})();
+function paint(){const over=gm.week>=WEEKS;put('.wk',over?'Season Over':`Week ${gm.week+1} of ${WEEKS}`);put('.cash',money(gm.cash));put('.said',gm.say);put('.run',over?'Start Again':gm.pick.length<2?'Pick Two Stars':'Run the Show');
+  $$('.run').forEach(b=>{const can=over||gm.pick.length===2;b.classList.toggle('can',can);b.setAttribute('aria-disabled',!can)});
+  $$('.star').forEach(b=>{const x=gm.s[b.dataset.i];b.setAttribute('aria-pressed',gm.pick.includes(+b.dataset.i));for(const k of['sta','mor']){const m=$('.'+k,b);m.style.setProperty('--v',x[k]+'%');m.classList.toggle('low',x[k]<40);m.children[1].textContent=x[k]}
+    if(b.closest('.ui'))$('.rule',b).textContent=x.sta<40?'Worn out. Needs a week off':x.mor<40?'Unhappy about sitting out':x.sta<80?'Getting tired':'Ready to go'});
+  $$('.shows').forEach(u=>[...u.children].forEach((li,i)=>{const b=li.firstChild,n=gm.net[i];li.style.setProperty('--h',gm.log[i]?gm.log[i]/85*100+'%':'4px');li.classList.toggle('on',!!n);b.disabled=!n;b.setAttribute('aria-label',n?`Week ${i+1} ${took(n)}`:`Week ${i+1}, not played yet`)}));peek()}
+// point at a week to see its money; a click or tap keeps it up until you pick it again
+let aimed=null,pinned=null;const took=([a,b])=>a<b?`lost ${money(b-a)}`:`made ${money(a-b)}`;
+function peek(){const w=aimed??pinned,n=gm.net[w];$$('.shows').forEach(u=>{u.classList.toggle('peek',!!n);[...u.children].forEach((li,i)=>{li.classList.toggle('see',!!n&&i===w);li.firstChild.setAttribute('aria-pressed',i===pinned)})});
+  $$('.took').forEach(p=>{const sys=p.closest('.sys');p.innerHTML=n?`<b>Week ${w+1} ${took(n)}</b>${sys?`<br>${money(n[0])} in \u2212 ${money(n[1])} for stars`:''}`:sys?'Show score = draw \u00d7 stamina \u00d7 morale':gm.net.length?'Pick a week to see what it made':'How good each show was'})}
+$$('.shows button').forEach(b=>{const w=+b.dataset.w;b.onpointerenter=e=>{if(e.pointerType==='mouse'&&!b.disabled){aimed=w;peek()}};b.onpointerleave=()=>{aimed=null;peek()};b.onfocus=()=>{if(b.matches(':focus-visible')){aimed=w;peek()}};b.onblur=()=>{aimed=null;peek()};
+  b.onclick=()=>{pinned=pinned===w?null:w;if(pinned===null)aimed=null;play.down();peek()}});
+$$('.star').forEach(b=>b.onclick=()=>{if(gm.week>=WEEKS)return;const i=+b.dataset.i;gm.pick=gm.pick.includes(i)?gm.pick.filter(x=>x!==i):[...gm.pick,i].slice(-2);play.down();paint()});
+$$('.run').forEach(b=>b.onclick=()=>{pinned=aimed=null;if(gm.week>=WEEKS){gm=fresh();play.down();return paint()}if(gm.pick.length<2)return;const tired=gm.pick.filter(i=>gm.s[i].sta<40).map(i=>STARS[i][0]),net=book(gm);
+  gm.say=gm.week>=WEEKS?`You finished with ${money(gm.cash)}. `+(gm.cash<=same?'Leaning on the same two stars wore them out. Try resting someone.':`Booking The Champ and The Veteran every week ends at ${money(same)}.`):(net<0?`That show lost ${money(-net)}. `:`That show made ${money(net)}. `)+(tired.length===2?'Both stars were worn out.':tired.length?`${tired[0]} was worn out, and it showed.`:'');
+  if(gm.week>=WEEKS)win('booked',900);gm.week>=WEEKS?play.level(1):play.earn(clamp(gm.log.at(-1)/85,0,1));paint()});paint();
+/* the season model: hours played plus missions, against the size of the pass */
+const sn={x:250,m:200};
+function season(){const all=LEVELS*sn.x,res=FOLK.map(([,h])=>{const wk=h*100+sn.m*(h>=3?1:.5),end=all/wk;return{end,part:Math.min(1,SEASON/end),lvl:Math.min(LEVELS,Math.floor(wk*SEASON/sn.x))}}),[a,b,c]=res,bad=[a.end<5,b.end>SEASON,c.part<.5];
+  put('.lx',sn.x);put('.lm',sn.m.toLocaleString('en-US'));$$('.ix').forEach(i=>i.value=sn.x);$$('.im').forEach(i=>i.value=sn.m);
+  $$('.folk').forEach(u=>[...u.children].forEach((li,i)=>{const r=res[i];li.classList.toggle('bad',bad[i]);$('.track',li).style.setProperty('--v',r.part*100+'%');$('.end2',li).textContent=r.end<=SEASON?`Done in week ${Math.max(1,Math.ceil(r.end))}`:`Level ${r.lvl} of ${LEVELS}`}));
+  put('.verdict',bad[0]&&(bad[1]||bad[2])?'Too uneven: Daily players run out of things to do while others fall behind':bad[0]?'Too fast: Daily players finish in the first half and have nothing left to chase':bad[1]?'Too slow: Weekend players run out of season before the last reward':bad[2]?"Too steep: Casual players don't even get halfway":'Good pacing: Everyone has a reason to come back, and time to get there');return bad.filter(x=>!x).length}
+const tune=()=>{if(season()>=2)win('season',500)};
+$$('.ix').forEach(i=>i.oninput=()=>{sn.x=+i.value;tune()});$$('.im').forEach(i=>i.oninput=()=>{sn.m=+i.value;tune()});season();
+// menu links glide: slow out, slow in, a little longer for longer trips. Any scroll input from the visitor takes over at once
+let glide=0;const halt=()=>{cancelAnimationFrame(glide);glide=0};['wheel','touchstart','pointerdown','keydown'].forEach(n=>addEventListener(n,halt,{passive:true}));
+document.addEventListener('click',e=>{const a=e.target.closest?.('a[href^="#"]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const id=a.getAttribute('href').slice(1),to=document.getElementById(id);if(!to)return;
+  e.preventDefault();if(veil.classList.contains('on'))return;halt();try{history.pushState(null,'','#'+id)}catch{}
+  if(STORIES[id]||reading)return sweep(id);
+  const from=scrollY,goal=()=>id==='top'?0:Math.max(0,Math.min(to.getBoundingClientRect().top+scrollY,document.documentElement.scrollHeight-innerHeight)),land=()=>{to.tabIndex=-1;to.focus({preventScroll:true})};
+  if(calm){scrollTo(0,goal());return land()}
+  const ms=Math.min(1300,650+Math.abs(goal()-from)*.22);let t0;const step=t=>{t0??=t;const k=Math.min(1,(t-t0)/ms),q=k<.5?4*k**3:1-(-2*k+2)**3/2;scrollTo(0,from+(goal()-from)*q);if(k<1)glide=requestAnimationFrame(step);else{glide=0;land()}};glide=requestAnimationFrame(step)});
+if(won.has('all'))$('#seam').classList.add('gold');else if(won.size===Object.keys(WINS).length-1)win('all',1200);
+const paper=$('#paper'),sheet=$('.page',paper);let from=null,folding=0;
+const strip=()=>{paper.getAnimations().forEach(a=>a.cancel());$$('.draft,.scan',paper).forEach(e=>e.remove());paper.classList.remove('closing')};
+function draft(){const d=document.createElement('div'),l=document.createElement('i');d.className='draft';d.setAttribute('aria-hidden','true');d.inert=true;d.append(...[...paper.children].map(c=>c.cloneNode(true)));d.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));l.className='scan';paper.append(d,l);$('.page',d).scrollTop=sheet.scrollTop;return[d,l]}
+// the small shape it grows out of and folds back into: the Resume link itself
+const tuckIn=()=>{const a=from.getBoundingClientRect(),b=paper.getBoundingClientRect();return`translate(${a.left+a.width/2-b.left-b.width/2}px,${a.top+a.height/2-b.top-b.height/2}px) scale(${a.width/b.width},${a.height/b.height})`};
+function unfold(b){if(paper.open)return;from=b;strip();paper.showModal();sheet.scrollTop=0;$('#paper-title').focus({preventScroll:true});win('resume');if(calm||!paper.animate)return;
+  const[d,l]=draft(),h=paper.offsetHeight,go={duration:620,delay:400,fill:'both',easing:'cubic-bezier(.55,.05,.25,1)'};
+  paper.animate([{transform:tuckIn(),opacity:0},{opacity:1,offset:.25},{transform:'none',opacity:1}],{duration:440,easing:'cubic-bezier(.2,.85,.2,1)'});
+  d.animate({clipPath:['inset(0 0 0 0)','inset(100% 0 0 0)']},go);l.animate({transform:['none',`translateY(${h}px)`]},go);play.unfold();const me=++folding;setTimeout(()=>{if(me===folding)strip()},1060)}
+function fold(){if(!paper.open||paper.classList.contains('closing'))return;if(calm||!paper.animate)return paper.close();
+  strip();paper.classList.add('closing');const[d,l]=draft(),h=paper.offsetHeight,go={duration:340,fill:'both',easing:'cubic-bezier(.5,0,.3,1)'};
+  d.animate({clipPath:['inset(100% 0 0 0)','inset(0 0 0 0)']},go);l.animate({transform:[`translateY(${h}px)`,'none']},go);
+  paper.animate([{transform:'none',opacity:1},{opacity:1,offset:.7},{transform:tuckIn(),opacity:0}],{duration:300,delay:310,fill:'forwards',easing:'cubic-bezier(.6,0,.8,.3)'});play.fold();const me=++folding;setTimeout(()=>{if(me===folding&&paper.open)paper.close()},610)}
+$$('.cv').forEach(b=>b.onclick=()=>unfold(b));$('.put',paper).onclick=fold;paper.addEventListener('cancel',e=>{e.preventDefault();fold()});paper.addEventListener('close',()=>{folding++;strip()});
+paper.addEventListener('pointerdown',e=>{if(e.target!==paper)return;const b=paper.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)fold()});
+$$('#page .links a').forEach(a=>a.addEventListener('click',()=>win('contact')));
+const tried=new Set(),taps=[];
+$$('.pace input').forEach(i=>i.addEventListener('input',()=>{tried.add($('.pace em').textContent.split(':')[0]);if(tried.size===3)win('balance',500)}));
+$$('.knob').forEach(k=>k.addEventListener('click',()=>{taps.push(performance.now());if(taps.length>10)taps.shift();if(taps.length===10&&taps[9]-taps[0]<=3000)win('masher',400)}));
+new IntersectionObserver(e=>e.some(x=>x.isIntersecting)&&win('bottom'),{rootMargin:'0px 0px 24px'}).observe($('#floor'));
+[['2xko','combo'],['wwe-2k22','event']].forEach(([id,k])=>{const end=document.createElement('div');end.style.cssText='height:1px;margin-top:-1px';document.getElementById(id).append(end);new IntersectionObserver(e=>e.some(x=>x.isIntersecting)&&win(k),{rootMargin:'0px 0px 24px'}).observe(end)});
+
+/* the seam */
+const seam=$('#seam'),root=document.documentElement;let pos=1,anim=0,edge=1;
+const vw=()=>root.clientWidth;
+// the line stops short of each edge, so the button always sits on it and stays whole
+const ends=()=>{const w=vw();return[clamp(w*.03,28,56),w-clamp(w*.07,30,110)]};
+function set(p){const w=vw(),[lo,hi]=ends(),x=clamp(p*w,lo,hi),room=Math.min(x,w-x);pos=x/w;edge=x>=hi-1?1:x<=lo+1?0:null;if(edge===0)win('system');
+  root.style.setProperty('--s',x+'px');seam.setAttribute('aria-valuenow',Math.round((hi-x)/(hi-lo)*100));
+  const need=$('.tab').offsetWidth;if(room>need+14)seam.classList.add('open');else if(room<need+2)seam.classList.remove('open');
+  if(!seam.classList.contains('tell')){const left=x<w/2;seam.classList.toggle('left',left);$('#hint').textContent=left?'DRAG RIGHT':'DRAG LEFT'}}
+function go(p){cancelAnimationFrame(anim);if(calm)return set(p);const [lo,hi]=ends(),a=pos;p=clamp(p,lo/vw(),hi/vw());const t0=performance.now();const f=t=>{const k=clamp((t-t0)/700,0,1),e=1-(1-k)**4;set(a+(p-a)*e);if(k<1)anim=requestAnimationFrame(f)};anim=requestAnimationFrame(f)}
+let drag=null,holdT,hideT;
+const tell=()=>{clearTimeout(hideT);if(!seam.classList.contains('open'))seam.classList.add('tell')},hush=()=>{clearTimeout(holdT);clearTimeout(hideT);seam.classList.remove('tell')};
+seam.addEventListener('pointerdown',e=>{if(e.button)return;cancelAnimationFrame(anim);const b=e.target.closest('button');drag={x:e.clientX,p:pos,m:0,b};seam.setPointerCapture(e.pointerId);
+  if(!b){seam.classList.add('held');clearTimeout(holdT);holdT=setTimeout(tell,350)}});
+seam.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;if(!drag.m&&Math.abs(dx)>4){drag.m=1;hush();seam.classList.add('held')}if(drag.m)set(drag.p+dx/vw())});
+const drop=e=>{if(!drag)return;const d=drag;drag=null;clearTimeout(holdT);seam.classList.remove('held');if(d.m||e.type!=='pointerup')return hush();if(d.b)return go(+d.b.dataset.to);tell();hideT=setTimeout(hush,2200)};
+seam.addEventListener('pointerup',drop);seam.addEventListener('pointercancel',drop);seam.addEventListener('contextmenu',e=>e.preventDefault());
+seam.addEventListener('keydown',e=>{const d={ArrowLeft:-.05,ArrowRight:.05}[e.key];if(d){e.preventDefault();hush();cancelAnimationFrame(anim);set(pos+d)}else if(e.key==='Home'||e.key==='End'){e.preventDefault();go(e.key==='Home'?0:1)}});
+for(const m of $$('main'))m.addEventListener('focusin',e=>{if(!e.target.matches(':focus-visible')||!e.target.closest('.ui'))return;const r=e.target.getBoundingClientRect();if(r.right>pos*vw())go(Math.min(1,(r.right+30)/vw()))});
+
+draw();fit();plot();set(1);if(STORIES[location.hash.slice(1)])view(location.hash.slice(1));
+const watch=new ResizeObserver(()=>{fit();plot();set(edge??pos)});watch.observe($('.sys .inst'));
+document.fonts?.ready.then(()=>{fit();plot()});
+}
+</script>
+</body>
+</html>
