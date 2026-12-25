@@ -74,15 +74,12 @@ input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margi
 .wire path{fill:none;stroke:var(--ink);stroke-width:1.5}.wire circle{fill:var(--hot)}.wire text{font-size:15px;font-weight:550;fill:var(--ink);paint-order:stroke;stroke:var(--lilac);stroke-width:7px}
 
 .eq{position:absolute;left:10px;right:10px;bottom:9px;text-align:center;font-size:14.5px;line-height:1.3;font-weight:550;font-variant-numeric:tabular-nums}.eq sup,.pace sup{font-size:.72em;line-height:0}
-/* the 100% reward: a needle that presses for you */
-.rig{position:relative;display:grid;isolation:isolate}.auto,.needle{display:none}
+/* the 100% reward: the button presses itself */
+.auto{display:none}
 body:has(#seam.gold) .auto{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:6px;padding:0 6px;border:0;background:none;font-weight:550;font-size:16px;cursor:pointer}
 .auto i{width:44px;height:26px;border-radius:20px;padding:3px;transition:background .2s}.auto i::before{content:"";display:block;width:20px;height:20px;border-radius:50%;transition:transform .25s cubic-bezier(.3,1.5,.5,1)}.auto[aria-checked=true] i::before{transform:translateX(18px)}
 .sys .auto,.e1{background:var(--lilac)!important}.ui .auto i{background:#120e17;box-shadow:inset 0 0 0 1.5px #5b4d6e}.ui .auto i::before{background:#cfc4de}.ui .auto[aria-checked=true] i{background:#f0b94f;box-shadow:none}.ui .auto[aria-checked=true] i::before{background:var(--ink)}
 .sys .auto i{outline:1.5px solid var(--ink)}.sys .auto i::before{background:var(--ink)}.sys .auto[aria-checked=true] i{background:#f0b94f}
-body:has(#seam.gold) .needle{display:block;position:absolute;z-index:1;left:50%;top:-62px;width:34px;height:104px;margin-left:-17px;pointer-events:none;visibility:hidden;opacity:0;transform:translateY(-70px);transition:transform .5s cubic-bezier(.3,1.35,.5,1),opacity .25s,visibility 0s .5s}
-body:has(#seam.gold) .needle.on{visibility:visible;opacity:1;transform:none;transition-delay:0s}.needle svg{display:block;width:100%;height:100%;overflow:visible}
-.ui .needle{filter:drop-shadow(0 8px 6px #0007)}.ui .needle .a{fill:#f3eefb}.ui .needle .b{fill:#f0b94f}.ui .needle .c{fill:#b9aec8}.sys .needle path,.sys .needle rect{fill:var(--lilac);stroke:var(--ink);stroke-width:1.5}
 /* two halves of one mark, one on each layer: they only meet when the line stands exactly between them */
 .studio{position:relative}.mark{position:absolute;left:38%;bottom:clamp(8px,2.4vw,32px);width:44px;height:44px;margin-left:-22px;pointer-events:none}.mark svg{width:100%;height:100%;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.8}.ui .mark{color:#8d7fa3}.mark b{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);white-space:nowrap;font-size:15px;font-weight:600;opacity:0;transition:opacity .5s}
 .mark.met svg{animation:meet .9s cubic-bezier(.2,1.4,.4,1)}.ui .mark.met{color:#d9c8ff}.mark.met .core{fill:var(--hot);stroke:none}.mark.met b{opacity:1}@keyframes meet{0%{transform:scale(1)}30%{transform:scale(1.5) rotate(45deg)}100%{transform:rotate(90deg)}}
@@ -268,7 +265,7 @@ body:has(#seam.fresh) .knob{animation:gilt 1.1s ease-out}@keyframes gilt{0%{filt
  .inst{grid-template-columns:1fr}.zone{min-height:0;padding-block:20px 38px}.zone+.zone{border-left:0;border-top:1px solid var(--rule)}
  .item{grid-template-columns:1.9fr 1fr}.item p{grid-column:1;grid-row:2}.item>:last-child{grid-column:2;grid-row:1/3}
  .end{grid-template-columns:1fr}.lead{font-size:18px}nav{font-size:clamp(12.5px,3.75vw,17px)}nav span{gap:clamp(10px,3.2vw,38px)}#grip{--d:52px}.tab{width:112px}}
-@media(max-width:860px){.split,.booth,.report{grid-template-columns:1fr}.plotr{flex:none;height:210px}.sys .eq{bottom:7px;font-size:14px}.next{text-align:center}body:has(#seam.gold) .rig{margin-top:38px}.booth>div+div{border-left:0;border-top:1px solid var(--rule)}.shot{aspect-ratio:var(--rp,3/4)}.wide{aspect-ratio:530/720}.booth .verdict{min-height:7.4em}}
+@media(max-width:860px){.split,.booth,.report{grid-template-columns:1fr}.plotr{flex:none;height:210px}.sys .eq{bottom:7px;font-size:14px}.next{text-align:center}.booth>div+div{border-left:0;border-top:1px solid var(--rule)}.shot{aspect-ratio:var(--rp,3/4)}.wide{aspect-ratio:530/720}.booth .verdict{min-height:7.4em}}
 @media(max-width:640px){.parts,.stars{grid-template-columns:1fr}.pair:not(.purse){gap:26px}.coin{height:120px;padding:4px}.coin img{height:36px}.star .rule{min-height:0}.star{gap:8px}.trophy b{position:absolute;opacity:0;pointer-events:none}.trophy{justify-content:center;min-width:26px}#toast{height:84px}#toast .hex{width:74px;height:84px;transform:translateX(calc(var(--w)/2 - 37px))}#toast .bar2{inset:11px 0 11px 34px}.plate b{font-size:21px}.plate span{font-size:12.5px;line-height:1.24;margin-top:2px}.plate>div{padding:0 8px 0 48px}.plate em{font-size:22px;padding:0 20px 0 24px}#case header{padding:12px 16px 14px}.sheet{padding:16px 14px 16px}#case li{gap:12px;padding:10px 24px 10px 16px}#case li b{font-size:22px}#case li div span{font-size:13px}}
 @media(max-width:350px){.plate span{font-size:12px}.plate>div{padding-right:4px}.plate em{font-size:19px;padding:0 13px 0 18px}#case h2{font-size:31px}#case header{gap:8px}#case header p{font-size:21px}#case footer button{font-size:20px;white-space:nowrap}#case footer .shut{padding:0 24px}}
 [tabindex="-1"]:focus{outline:0}
@@ -370,7 +367,7 @@ const T=sys=>{const t=sys?'tabindex="-1"':'';return {
 hero:`<div class="wrap">${bar(t)}
 <h1>I design systems and screens.</h1><p class="lead">I'm a designer and product owner with 10+ years of experience working on player-focused systems, economies, live ops and user experiences.</p>
 <div class="inst">${sys?'<svg class="wire"></svg>':''}
-<section class="zone"><p>${sys?'Source':'Earn'}<b class="gain"></b></p><button class="mute" type="button" aria-label="Sound effects" ${t}><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5V5.5L7.5 9.5z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button><div><span class="rig"><button class="knob" type="button" ${t}>Press</button><span class="needle" aria-hidden="true"><svg viewBox="0 0 34 104"><rect class="b" x="3" y="2" width="28" height="13" rx="5"/><rect class="a" x="9" y="15" width="16" height="42" rx="3"/><path class="b" d="M9 44H25V51H9Z"/><path class="c" d="M12.500 57H21.500L18 103H16Z"/></svg></span></span><button class="auto" type="button" role="switch" aria-checked="false" ${t}><i aria-hidden="true"></i>Auto Clicker</button></div>${sys?'<span class="eq e1"></span>':''}</section>
+<section class="zone"><p>${sys?'Source':'Earn'}<b class="gain"></b></p><button class="mute" type="button" aria-label="Sound effects" ${t}><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5V5.5L7.5 9.5z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button><div><button class="knob" type="button" ${t}>Press</button><button class="auto" type="button" role="switch" aria-checked="false" ${t}><i aria-hidden="true"></i>Auto Clicker</button></div>${sys?'<span class="eq e1"></span>':''}</section>
 <section class="zone"><p>${sys?'Pool':'Balance'}<b class="lvl"></b></p><div><span class="num" role="img"></span><span class="bar"><i></i></span><span class="soft next"></span></div>${sys?'<span class="eq e2"></span>':''}</section>
 <section class="zone"><p>${sys?'Sink':'Spend'}</p><div><button class="up" type="button" ${t}><span>Upgrade</span><span class="cost"></span></button>
 <div class="pace"><label><span>Cost Curve</span><span class="g"></span></label><ul aria-hidden="true"></ul><input type="range" min="1.2" max="2.1" step="0.05" aria-label="Cost Curve" ${t}><em></em></div></div></section></div></div>`,
@@ -650,12 +647,11 @@ $$('.knob').forEach(k=>k.addEventListener('click',()=>{taps.push(performance.now
 new IntersectionObserver(e=>e.some(x=>x.isIntersecting)&&win('bottom'),{rootMargin:'0px 0px 24px'}).observe($('#floor'));
 [['2xko','combo'],['wwe-2k22','event']].forEach(([id,k])=>{const end=document.createElement('div');end.style.cssText='height:1px;margin-top:-1px';document.getElementById(id).append(end);new IntersectionObserver(e=>e.some(x=>x.isIntersecting)&&win(k),{rootMargin:'0px 0px 24px'}).observe(end)});
 
-/* 100%: the auto clicker. The needle drops in, then presses once a second */
-let auto=0;const setAuto=on=>{clearInterval(auto);auto=on?setInterval(jab,1000):0;$$('.auto').forEach(b=>b.setAttribute('aria-checked',!!on));$$('.needle').forEach(n=>n.classList.toggle('on',!!on))};
+/* 100%: the auto clicker. The button presses itself once a second */
+let auto=0;const setAuto=on=>{clearInterval(auto);auto=on?setInterval(jab,1000):0;$$('.auto').forEach(b=>b.setAttribute('aria-checked',!!on));};
 $$('.auto').forEach(b=>b.onclick=()=>{setAuto(!auto);play.down()});
 function jab(){if(document.hidden)return;const near=$('.ui .knob').getBoundingClientRect(),see=near.height&&near.bottom>0&&near.top<innerHeight;if(!see)return earn();
-  if(!calm)$$('.needle svg').forEach(n=>n.animate([{transform:'none'},{transform:'translateY(-13px)',offset:.38,easing:'cubic-bezier(.7,0,1,.6)'},{transform:'translateY(15px)',offset:.6},{transform:'none'}],{duration:430,easing:'ease-out'}));
-  setTimeout(()=>{if(!auto)return;knobs(true);earn();if(ears()){tone(170,0,.09,.16,'sine',90);tone(note(SCALE[Math.round(clamp(st.bal/cost(st.lv),0,1)*8)]),0,.2,.05)}setTimeout(knobs,120,false)},calm?0:255)}
+  knobs(true);earn();if(ears()){tone(170,0,.09,.16,'sine',90);tone(note(SCALE[Math.round(clamp(st.bal/cost(st.lv),0,1)*8)]),0,.2,.05)}setTimeout(knobs,140,false)}
 
 /* the player simulator */
 const ec={inc:120,grow:1.3,ev:1};let morph=0,drawn=null;
