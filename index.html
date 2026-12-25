@@ -212,6 +212,9 @@ body:has(#seam.fresh) .knob{animation:gilt 1.1s ease-out}@keyframes gilt{0%{filt
 #veil p::after{content:attr(data-t);position:absolute;inset:0;color:var(--ink);-webkit-text-stroke:0;clip-path:inset(-10% 100% -20% -5%)}#veil.in p::after{clip-path:inset(-10% -5% -20% -5%);transition:clip-path .5s cubic-bezier(.6,0,.2,1) .3s}
 #veil svg{display:block;width:100%;height:auto;margin-top:clamp(20px,4vh,48px);fill:none;stroke:var(--ink);stroke-width:.8}#veil svg *{stroke-dasharray:1.06 1.06;stroke-dashoffset:1.06}#veil.in svg *{stroke-dashoffset:0;transition:stroke-dashoffset .6s cubic-bezier(.5,0,.2,1) .14s}#veil svg .f{fill:#1d1430}#veil svg .h{fill:var(--hot);stroke:none}#veil svg .f,#veil svg .h{opacity:0}#veil.in svg .f,#veil.in svg .h{opacity:1;transition:opacity .25s .45s}
 #veil .edge{position:absolute;top:0;bottom:0;left:-2px;width:4px;background:var(--hot);box-shadow:0 0 26px 3px #ff5b3599;will-change:transform}body:has(#seam.gold) #veil .edge{background:#f0b94f;box-shadow:0 0 26px 3px #f0b94f99}
+/* the menu that follows you: away on the way down, back on the way up, split by the same line */
+#dock{position:fixed;z-index:4;top:0;left:0;right:0;transform:translateY(-101%);visibility:hidden;transition:transform .26s cubic-bezier(.5,0,.8,.4),visibility 0s .26s}
+#dock.on{transform:none;visibility:visible;transition:transform .34s cubic-bezier(.2,.85,.2,1),visibility 0s}#dock nav{min-height:58px}#dock .ui{border-bottom:1px solid var(--rule)}#dock .sys{margin:0;border-bottom:1px solid var(--ink)}
 #seam{position:fixed;z-index:5;top:0;bottom:0;left:var(--s);width:36px;margin-left:-18px;cursor:ew-resize;touch-action:pan-y;outline:0}
 #seam::before{content:"";position:absolute;left:17px;top:0;bottom:0;width:2px;background:var(--hot)}
 #grip{--d:60px;position:absolute;left:50%;bottom:30px;width:var(--d);height:var(--d);margin-left:calc(var(--d)/-2);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font-weight:600;font-size:16px}
@@ -252,6 +255,7 @@ body:has(#seam.fresh) .knob{animation:gilt 1.1s ease-out}@keyframes gilt{0%{filt
 </head>
 <body>
 <main id="page"></main><main id="story" hidden></main><div id="floor" style="height:1px;margin-top:-1px"></div>
+<div id="dock" class="two"><div class="ui"></div><div class="sys" aria-hidden="true"></div></div>
 <dialog id="paper" aria-labelledby="paper-title"><div class="bar3"><button class="put" type="button">Close</button></div><div class="page">
 <header>
 <h2 id="paper-title" tabindex="-1">Christopher Misenas</h2>
@@ -332,6 +336,7 @@ const WORK=[
 const rows=(list,sys)=>list.map(w=>`<article class="item"><h3>${w[0]}</h3><p class="soft">${w[1]}${w[4]?`<br><a class="more" href="#${w[4]}" ${sys?'tabindex="-1"':''}>Read the Case Study</a>`:''}</p>${sys?`<svg viewBox="0 0 250 70">${w[3]}</svg>`:`<span class="soft">${w[2]}</span>`}</article>`).join('');
 const CUP='<path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H3.5a3.5 3.5 0 0 0 3.7 4M17 6h3.5a3.5 3.5 0 0 1-3.7 4M12 15v5M8 20h8"/>';
 const bar=t=>`<nav><a href="#top" ${t}>Chris Misenas</a><span><button class="trophy" type="button" aria-haspopup="dialog" ${t}><svg viewBox="0 0 24 24" aria-hidden="true">${CUP}</svg><b>Achievements</b></button><a href="#studio" ${t}>Studio</a><a href="#work" ${t}>Work</a><a href="#contact" ${t}>Contact</a></span></nav>`;
+$$('#dock>div').forEach((d,i)=>d.innerHTML=`<div class="wrap">${bar(i?'tabindex="-1"':'')}</div>`);
 const T=sys=>{const t=sys?'tabindex="-1"':'';return {
 hero:`<div class="wrap">${bar(t)}
 <h1>I design systems and screens.</h1><p class="lead">I'm a designer and product owner with 10+ years of experience working on player-focused systems, economies, live ops and user experiences.</p>
@@ -497,7 +502,7 @@ function next(){if(!line.length){busy=false;return}busy=true;
   const w=line.shift();toast.classList.toggle('gold',w[0]==='all');if(w[0]==='all')setTimeout(()=>seam.classList.add('gold','fresh'),700);const[a,b,icon]=WINS[w[0]];
   toast.innerHTML=`<i class="hex" aria-hidden="true"><svg viewBox="0 0 24 24">${icon}</svg></i><div class="bar2"><div class="plate"><div><b>${a}</b><span>${b}</span></div><em aria-label="${w[1]} of ${Object.keys(WINS).length} achievements">${w[1]}/${Object.keys(WINS).length}</em></div></div>`;void toast.offsetWidth;
   toast.classList.add('show');play.badge(w[0]==='all');leave=setTimeout(hide,5200)}
-function hide(){clearTimeout(leave);if(!toast.classList.contains('show'))return;toast.classList.remove('show');const first=!landed;if(first)land();else setTimeout(bump,420);setTimeout(next,first?2300:700)}
+function hide(){clearTimeout(leave);if(!toast.classList.contains('show'))return;toast.classList.remove('show');peekDock();const first=!landed;if(first)land();else setTimeout(bump,420);setTimeout(next,first?2300:700)}
 toast.onclick=hide;
 /* the menu option: there from the start for anyone who has already earned one, otherwise it falls in once the first toast has left */
 let landed=won.size>0;const cups=$$('.trophy'),shelf=$('#case');if(landed)cups.forEach(c=>c.classList.add('in'));
@@ -514,9 +519,17 @@ wipe.onclick=()=>{if(!wipe.classList.contains('sure')){wipe.classList.add('sure'
   cancelAnimationFrame(rolling);cancelAnimationFrame(anim);Object.assign(st,{bal:26,lv:2,g:1.45});shown=st.bal;draw();gm=fresh();pinned=aimed=null;paint();sn.x=250;sn.m=200;season();shut();set(1);scrollTo(0,0)};
 const shut=()=>{if(calm)return shelf.close();if(shelf.classList.contains('closing'))return;shelf.classList.add('closing');setTimeout(()=>{shelf.close();shelf.classList.remove('closing')},250)};
 $('.shut',shelf).onclick=shut;shelf.onclick=e=>{if(e.target===shelf)shut()};shelf.addEventListener('cancel',e=>{e.preventDefault();shut()});
+// the menu that follows you
+const dock=$('#dock');let lastY=0,run=0,still=0,peekAt;
+const showDock=on=>{clearTimeout(peekAt);if(!on&&dock.querySelector(':focus-visible'))return;dock.classList.toggle('on',on)};
+addEventListener('scroll',()=>{const y=clamp(scrollY,0,document.documentElement.scrollHeight-innerHeight),d=y-lastY;lastY=y;
+  if(y<90||glide||veil.classList.contains('on')||performance.now()<still){run=0;return showDock(false)} // the page's own menu is showing, or the page is moving itself
+  run=Math.sign(d)===Math.sign(run)?run+d:d;if(run<-22)showDock(true);else if(run>10)showDock(false)},{passive:true});
+// after an achievement it drops in on its own, so the trophy can be seen moving
+function peekDock(){if(scrollY<90||dock.classList.contains('on'))return;showDock(true);peekAt=setTimeout(showDock,3600,false)}
 // the case study swaps in for the homepage, and Back returns to the same spot
 let reading='',homeY=null;
-function view(id,back){const on=!!STORIES[id];if(on&&!reading)homeY=scrollY;const was=reading;reading=on?id:'';$('#story').hidden=!on;$$('.tale').forEach(d=>d.hidden=d.id!==id);$('#page').hidden=$('#floor').hidden=on;document.title=on?STORIES[id][0]:'Chris Misenas | Designer and Product Owner';
+function view(id,back){const on=!!STORIES[id];if(on&&!reading)homeY=scrollY;const was=reading;reading=on?id:'';$('#story').hidden=!on;$$('.tale').forEach(d=>d.hidden=d.id!==id);$('#page').hidden=$('#floor').hidden=on;still=performance.now()+250;showDock(false);$$('#dock nav>a').forEach(a=>{a.textContent=on?'Back to Work':'Chris Misenas';a.href=on?'#work':'#top'});document.title=on?STORIES[id][0]:'Chris Misenas | Designer and Product Owner';
   if(on)scrollTo(0,0);else if(was){fit();plot();if(back&&homeY!==null)scrollTo(0,homeY);else id==='top'||!id?scrollTo(0,0):document.getElementById(id)?.scrollIntoView()}
   const to=document.getElementById(id||'top');if(to&&(on||was)){to.tabIndex=-1;to.focus({preventScroll:true})}set(edge??pos)}
 // the sweep: a blueprint panel follows the orange line across, the page swaps underneath, and the line carries it off again
@@ -612,7 +625,7 @@ seam.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.
 const drop=e=>{if(!drag)return;const d=drag;drag=null;clearTimeout(holdT);seam.classList.remove('held');if(d.m||e.type!=='pointerup')return hush();if(d.b)return go(+d.b.dataset.to);tell();hideT=setTimeout(hush,2200)};
 seam.addEventListener('pointerup',drop);seam.addEventListener('pointercancel',drop);seam.addEventListener('contextmenu',e=>e.preventDefault());
 seam.addEventListener('keydown',e=>{const d={ArrowLeft:-.05,ArrowRight:.05}[e.key];if(d){e.preventDefault();hush();cancelAnimationFrame(anim);set(pos+d)}else if(e.key==='Home'||e.key==='End'){e.preventDefault();go(e.key==='Home'?0:1)}});
-for(const m of $$('main'))m.addEventListener('focusin',e=>{if(!e.target.matches(':focus-visible')||!e.target.closest('.ui'))return;const r=e.target.getBoundingClientRect();if(r.right>pos*vw())go(Math.min(1,(r.right+30)/vw()))});
+for(const m of $$('main,#dock'))m.addEventListener('focusin',e=>{if(!e.target.matches(':focus-visible')||!e.target.closest('.ui'))return;const r=e.target.getBoundingClientRect();if(r.right>pos*vw())go(Math.min(1,(r.right+30)/vw()))});
 
 draw();fit();plot();set(1);if(STORIES[location.hash.slice(1)])view(location.hash.slice(1));
 const watch=new ResizeObserver(()=>{fit();plot();set(edge??pos)});watch.observe($('.sys .inst'));
